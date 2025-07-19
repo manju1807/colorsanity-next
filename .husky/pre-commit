@@ -1,0 +1,14 @@
+#!/bin/sh
+
+echo "🎯 Running format, lint, and type check..."
+
+# Format code
+pnpm format
+
+# Lint code
+pnpm lint:biome
+
+# Type check
+pnpm exec tsc --noEmit
+
+echo "✅ All checks passed before commit!"

@@ -1,0 +1,7 @@
+#!/bin/sh
+
+echo "🚀 Running production build before push..."
+
+pnpm build
+
+echo "✅ production build Successfull..."
