@@ -6,7 +6,7 @@ const Navbar = () => {
   return (
     <header className="container flex flex-row justify-between items-center p-4">
       <p className="text-lg font-semibold">Navbar</p>
-      <div className='flex flex-row gap-2'>
+      <div className="flex flex-row gap-2">
         <ModeToggle />
         <ThemeMenu />
       </div>

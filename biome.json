@@ -133,7 +133,8 @@
       "!.next/cache/",
       "!.next/server/",
       "!.next/static/",
-      "!.next/trace/"
+      "!.next/trace/",
+      "!src/components/ui/**"
     ]
   },
   "javascript": {

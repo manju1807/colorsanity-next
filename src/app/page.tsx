@@ -4,7 +4,6 @@ import CounterDemo from '../components/customs/CounterDemo';
 
 export default function Home() {
   return (
-
     <main className="flex min-h-screen flex-col items-center justify-between p-18">
       <div className="max-w-4xl mx-auto">
         {/* Header */}

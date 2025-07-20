@@ -1,8 +1,6 @@
 import { Menu } from 'lucide-react';
 import React from 'react';
 import { Button } from '../ui/button';
-import { Input } from '../ui/input';
-import { Label } from '../ui/label';
 import {
   Sheet,
   SheetTrigger,
@@ -11,7 +9,7 @@ import {
   SheetTitle,
   SheetDescription,
   SheetFooter,
-  SheetClose
+  SheetClose,
 } from '../ui/sheet';
 
 const ThemeMenu = () => {
@@ -22,12 +20,10 @@ const ThemeMenu = () => {
           <Menu className="h-4 w-4" />
         </Button>
       </SheetTrigger>
-      <SheetContent side='right'>
+      <SheetContent side="right">
         <SheetHeader>
           <SheetTitle>Theme Settings</SheetTitle>
-          <SheetDescription>
-            Customize your theme preferences here.
-          </SheetDescription>
+          <SheetDescription>Customize your theme preferences here.</SheetDescription>
         </SheetHeader>
         <SheetFooter>
           <Button type="submit">Save Preferences</Button>
