@@ -4,6 +4,17 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* fonts family */
+  --font-sans: var(--font-manrope);
+  --font-mono: var(--font-manrope);
+  --font-inter: var(--font-inter);
+  --font-roboto: var(--font-roboto);
+  --font-open-sans: var(--font-open-sans);
+  --font-lato: var(--font-lato);
+  --font-montserrat: var(--font-montserrat);
+  --font-poppins: var(--font-poppins);
+
+  /* themeing */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-manrope);
@@ -113,10 +124,139 @@
 }
 
 @layer base {
+  /* --------------------------------------------------------------
+   * Font family utility classes for custom fonts
+   * These allow you to apply specific fonts using Tailwind classes
+   * -------------------------------------------------------------- */
+  .font-manrope {
+    font-family:
+      var(--font-manrope), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      sans-serif;
+  }
+
+  .font-inter {
+    font-family:
+      var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      sans-serif;
+  }
+
+  .font-roboto {
+    font-family:
+      var(--font-roboto), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      sans-serif;
+  }
+
+  .font-open-sans {
+    font-family:
+      var(--font-open-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      sans-serif;
+  }
+
+  .font-lato {
+    font-family:
+      var(--font-lato), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .font-montserrat {
+    font-family:
+      var(--font-montserrat), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      sans-serif;
+  }
+
+  .font-poppins {
+    font-family:
+      var(--font-poppins), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      sans-serif;
+  }
+
+  /* --------------------------------------------------------------
+   * Base style resets and enhancements
+   * Applies to all elements (*)
+   * -------------------------------------------------------------- */
   * {
     @apply border-border outline-ring/50;
+    -webkit-font-smoothing: antialiased; /* Better font rendering on WebKit */
+    -moz-osx-font-smoothing: grayscale; /* Better font rendering on macOS */
+    text-rendering: optimizeLegibility; /* Enables kerning and ligatures */
+    -webkit-tap-highlight-color: transparent; /* Removes grey tap highlight on mobile */
+    -webkit-touch-callout: none; /* Disables long-press context menu on iOS */
   }
+
+  /* --------------------------------------------------------------
+   * Base styles for the HTML tag
+   * Sets global font family and scroll behavior
+   * -------------------------------------------------------------- */
+  html {
+    font-family:
+      var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    @apply scroll-smooth;
+    scroll-behavior: smooth; /* Enables smooth scroll */
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%; /* Prevents automatic font scaling */
+    overflow-y: scroll; /* Always show vertical scrollbar to prevent layout shifts */
+  }
+
+  /* --------------------------------------------------------------
+   * Global styles for HTML and BODY
+   * Applies background, text, and transition utilities
+   * -------------------------------------------------------------- */
+  html,
   body {
     @apply bg-background text-foreground;
+    @apply transition-all duration-300 ease-in-out; /* Smooth theme transition */
+    @apply antialiased;
+    text-rendering: optimizeLegibility;
+    -webkit-overflow-scrolling: touch; /* Enables momentum scrolling on iOS */
+  }
+
+  body {
+    min-height: 100dvh; /* Full height on mobile devices */
+    font-feature-settings: "liga", "kern";
+  }
+
+  /* --------------------------------------------------------------
+   * Text selection styles
+   * Applies a soft highlight using the primary color
+   * -------------------------------------------------------------- */
+  ::selection {
+    @apply bg-primary/20 text-foreground;
+  }
+
+  /* --------------------------------------------------------------
+   * Focus ring styles for accessibility
+   * Applies only when focus is keyboard-visible
+   * -------------------------------------------------------------- */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2;
+  }
+
+  /* --------------------------------------------------------------
+   * Firefox custom scrollbar styling
+   * Uses primary color for thumb and transparent track
+   * -------------------------------------------------------------- */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary) transparent;
+  }
+
+  /* --------------------------------------------------------------
+   * WebKit (Chrome, Safari) scrollbar styling
+   * Styles the scrollbars to be sleek and match theme
+   * -------------------------------------------------------------- */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary/10 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary/20;
   }
 }

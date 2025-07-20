@@ -97,6 +97,17 @@ export default function Home() {
             </Button>
           </div>
           <CounterDemo />
+
+          <div>
+            <h1 className='font-montserrat'>hello world</h1>
+            <h1 className='font-open-sans'>hello world</h1>
+            <h1 className='font-poppins'>hello world</h1>
+            <h1 className='font-roboto'>hello world</h1>
+            <h1 className='font-manrope'>hello world</h1>
+            <h1 className='font-inter'>hello world</h1>
+            <h1 className='font-lato'>hello world</h1>
+            <h1 className='font-montserrat'>hello world</h1>
+          </div>
         </div>
       </main>
     </>
