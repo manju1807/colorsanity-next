@@ -1,10 +1,38 @@
+/* ==============================================
+   IMPORTS
+   ============================================== */
+
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* ==============================================
+   CUSTOM VARIANTS
+   ============================================== */
+
 @custom-variant dark (&:is(.dark *));
 
+/* ==============================================
+   THEME CONFIGURATION
+   ============================================== */
+
 @theme inline {
-  /* fonts family */
+  /* ----------------------------------------------
+     SCREEN BREAKPOINTS (in rems)
+     ---------------------------------------------- */
+  --breakpoint-sm: 30rem;
+  /* 480px */
+  --breakpoint-md: 48rem;
+  /* 768px */
+  --breakpoint-lg: 64rem;
+  /* 1024px */
+  --breakpoint-xl: 80rem;
+  /* 1280px */
+  --breakpoint-xxl: 96rem;
+  /* 1536px */
+
+  /* ----------------------------------------------
+     FONT FAMILIES
+     ---------------------------------------------- */
   --font-sans: var(--font-manrope);
   --font-mono: var(--font-manrope);
   --font-inter: var(--font-inter);
@@ -14,11 +42,11 @@
   --font-montserrat: var(--font-montserrat);
   --font-poppins: var(--font-poppins);
 
-  /* themeing */
+  /* ----------------------------------------------
+     COLOR THEMING
+     ---------------------------------------------- */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-manrope);
-  --font-mono: var(--font-manrope);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -48,14 +76,29 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+
+  /* ----------------------------------------------
+     BORDER RADIUS
+     ---------------------------------------------- */
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 }
 
+/* ==============================================
+   ROOT VARIABLES (LIGHT THEME)
+   ============================================== */
+
 :root {
+  /* ----------------------------------------------
+     BASE RADIUS
+     ---------------------------------------------- */
   --radius: 0.625rem;
+
+  /* ----------------------------------------------
+     COLOR PALETTE (OKLCH FORMAT)
+     ---------------------------------------------- */
   --background: oklch(1 0 0);
   --foreground: oklch(0.141 0.005 285.823);
   --card: oklch(1 0 0);
@@ -74,11 +117,19 @@
   --border: oklch(0.92 0.004 286.32);
   --input: oklch(0.92 0.004 286.32);
   --ring: oklch(0.705 0.015 286.067);
+
+  /* ----------------------------------------------
+     CHART COLORS
+     ---------------------------------------------- */
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
+
+  /* ----------------------------------------------
+     SIDEBAR COLORS
+     ---------------------------------------------- */
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.141 0.005 285.823);
   --sidebar-primary: oklch(0.21 0.006 285.885);
@@ -89,7 +140,14 @@
   --sidebar-ring: oklch(0.705 0.015 286.067);
 }
 
+/* ==============================================
+   DARK THEME OVERRIDES
+   ============================================== */
+
 .dark {
+  /* ----------------------------------------------
+     BASE COLORS
+     ---------------------------------------------- */
   --background: oklch(0.141 0.005 285.823);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.21 0.006 285.885);
@@ -108,11 +166,19 @@
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.552 0.016 285.938);
+
+  /* ----------------------------------------------
+     CHART COLORS
+     ---------------------------------------------- */
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
+
+  /* ----------------------------------------------
+     SIDEBAR COLORS
+     ---------------------------------------------- */
   --sidebar: oklch(0.21 0.006 285.885);
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.488 0.243 264.376);
@@ -123,11 +189,15 @@
   --sidebar-ring: oklch(0.552 0.016 285.938);
 }
 
+/* ==============================================
+   BASE LAYER STYLES
+   ============================================== */
+
 @layer base {
-  /* --------------------------------------------------------------
-   * Font family utility classes for custom fonts
-   * These allow you to apply specific fonts using Tailwind classes
-   * -------------------------------------------------------------- */
+  /* ----------------------------------------------
+     FONT FAMILY UTILITIES
+     These allow you to apply specific fonts using Tailwind classes
+     ---------------------------------------------- */
   .font-manrope {
     font-family:
       var(--font-manrope), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
@@ -169,80 +239,91 @@
       sans-serif;
   }
 
-  /* --------------------------------------------------------------
-   * Base style resets and enhancements
-   * Applies to all elements (*)
-   * -------------------------------------------------------------- */
+  /* ----------------------------------------------
+     BASE STYLE RESETS AND ENHANCEMENTS
+     Applies to all elements (*)
+     ---------------------------------------------- */
   * {
     @apply border-border outline-ring/50;
-    -webkit-font-smoothing: antialiased; /* Better font rendering on WebKit */
-    -moz-osx-font-smoothing: grayscale; /* Better font rendering on macOS */
-    text-rendering: optimizeLegibility; /* Enables kerning and ligatures */
-    -webkit-tap-highlight-color: transparent; /* Removes grey tap highlight on mobile */
-    -webkit-touch-callout: none; /* Disables long-press context menu on iOS */
+    -webkit-font-smoothing: antialiased;
+    /* Better font rendering on WebKit */
+    -moz-osx-font-smoothing: grayscale;
+    /* Better font rendering on macOS */
+    text-rendering: optimizeLegibility;
+    /* Enables kerning and ligatures */
+    -webkit-tap-highlight-color: transparent;
+    /* Removes grey tap highlight on mobile */
+    -webkit-touch-callout: none;
+    /* Disables long-press context menu on iOS */
   }
 
-  /* --------------------------------------------------------------
-   * Base styles for the HTML tag
-   * Sets global font family and scroll behavior
-   * -------------------------------------------------------------- */
+  /* ----------------------------------------------
+     BASE STYLES FOR THE HTML TAG
+     Sets global font family and scroll behavior
+     ---------------------------------------------- */
   html {
     font-family:
       var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     @apply scroll-smooth;
-    scroll-behavior: smooth; /* Enables smooth scroll */
+    scroll-behavior: smooth;
+    /* Enables smooth scroll */
     text-size-adjust: 100%;
-    -webkit-text-size-adjust: 100%; /* Prevents automatic font scaling */
-    overflow-y: scroll; /* Always show vertical scrollbar to prevent layout shifts */
+    -webkit-text-size-adjust: 100%;
+    /* Prevents automatic font scaling */
+    overflow-y: scroll;
+    /* Always show vertical scrollbar to prevent layout shifts */
   }
 
-  /* --------------------------------------------------------------
-   * Global styles for HTML and BODY
-   * Applies background, text, and transition utilities
-   * -------------------------------------------------------------- */
+  /* ----------------------------------------------
+     GLOBAL STYLES FOR HTML AND BODY
+     Applies background, text, and transition utilities
+     ---------------------------------------------- */
   html,
   body {
     @apply bg-background text-foreground;
-    @apply transition-all duration-300 ease-in-out; /* Smooth theme transition */
+    @apply transition-all duration-300 ease-in-out;
+    /* Smooth theme transition */
     @apply antialiased;
     text-rendering: optimizeLegibility;
-    -webkit-overflow-scrolling: touch; /* Enables momentum scrolling on iOS */
+    -webkit-overflow-scrolling: touch;
+    /* Enables momentum scrolling on iOS */
   }
 
   body {
-    min-height: 100dvh; /* Full height on mobile devices */
+    min-height: 100dvh;
+    /* Full height on mobile devices */
     font-feature-settings: "liga", "kern";
   }
 
-  /* --------------------------------------------------------------
-   * Text selection styles
-   * Applies a soft highlight using the primary color
-   * -------------------------------------------------------------- */
+  /* ----------------------------------------------
+     TEXT SELECTION STYLES
+     Applies a soft highlight using the primary color
+     ---------------------------------------------- */
   ::selection {
     @apply bg-primary/20 text-foreground;
   }
 
-  /* --------------------------------------------------------------
-   * Focus ring styles for accessibility
-   * Applies only when focus is keyboard-visible
-   * -------------------------------------------------------------- */
+  /* ----------------------------------------------
+     FOCUS RING STYLES FOR ACCESSIBILITY
+     Applies only when focus is keyboard-visible
+     ---------------------------------------------- */
   :focus-visible {
     @apply outline-none ring-2 ring-ring ring-offset-2;
   }
 
-  /* --------------------------------------------------------------
-   * Firefox custom scrollbar styling
-   * Uses primary color for thumb and transparent track
-   * -------------------------------------------------------------- */
+  /* ----------------------------------------------
+     FIREFOX CUSTOM SCROLLBAR STYLING
+     Uses primary color for thumb and transparent track
+     ---------------------------------------------- */
   * {
     scrollbar-width: thin;
     scrollbar-color: var(--primary) transparent;
   }
 
-  /* --------------------------------------------------------------
-   * WebKit (Chrome, Safari) scrollbar styling
-   * Styles the scrollbars to be sleek and match theme
-   * -------------------------------------------------------------- */
+  /* ----------------------------------------------
+     WEBKIT (CHROME, SAFARI) SCROLLBAR STYLING
+     Styles the scrollbars to be sleek and match theme
+     ---------------------------------------------- */
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
@@ -259,4 +340,13 @@
   ::-webkit-scrollbar-thumb:hover {
     @apply bg-primary/20;
   }
+}
+
+/* ==============================================
+   UTILITIES
+   ============================================== */
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 2rem;
 }

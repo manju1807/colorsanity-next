@@ -48,7 +48,6 @@ const poppins = localFont({
   display: 'swap',
 });
 
-
 export const metadata: Metadata = {
   title: 'Next.js Starter Template 2025',
   description: 'A modern Next.js application with React 19, TypeScript, and shadcn/ui',
@@ -61,7 +60,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${manrope.variable} ${inter.variable} ${roboto.variable} ${openSans.variable} ${lato.variable} ${montserrat.variable} ${poppins.variable} font-sans antialiased`}>
+      <body
+        className={`${manrope.variable} ${inter.variable} ${roboto.variable} ${openSans.variable} ${lato.variable} ${montserrat.variable} ${poppins.variable} font-sans antialiased`}
+      >
         <StoreProvider>
           <ThemeProvider
             attribute="class"
