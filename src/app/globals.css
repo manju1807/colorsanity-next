@@ -33,8 +33,8 @@
   /* ----------------------------------------------
      FONT FAMILIES
      ---------------------------------------------- */
-  --font-sans: var(--font-manrope);
-  --font-mono: var(--font-manrope);
+  --font-sans: var(--font-family, var(--font-manrope));
+  --font-mono: var(--font-family, var(--font-manrope));
   --font-inter: var(--font-inter);
   --font-roboto: var(--font-roboto);
   --font-open-sans: var(--font-open-sans);
@@ -87,7 +87,7 @@
 }
 
 /* ==============================================
-   ROOT VARIABLES (LIGHT THEME)
+   ROOT VARIABLES (DEFAULT THEME)
    ============================================== */
 
 :root {
@@ -95,9 +95,17 @@
      BASE RADIUS
      ---------------------------------------------- */
   --radius: 0.625rem;
+  --border-width: 1px;
 
   /* ----------------------------------------------
-     COLOR PALETTE (OKLCH FORMAT)
+     FONT FAMILY
+     ---------------------------------------------- */
+  --font-family:
+    var(--font-manrope), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+
+  /* ----------------------------------------------
+     COLOR PALETTE (OKLCH FORMAT) - DEFAULT ZINC THEME
      ---------------------------------------------- */
   --background: oklch(1 0 0);
   --foreground: oklch(0.141 0.005 285.823);
@@ -114,6 +122,7 @@
   --accent: oklch(0.967 0.001 286.375);
   --accent-foreground: oklch(0.21 0.006 285.885);
   --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
   --border: oklch(0.92 0.004 286.32);
   --input: oklch(0.92 0.004 286.32);
   --ring: oklch(0.705 0.015 286.067);
@@ -163,6 +172,7 @@
   --accent: oklch(0.274 0.006 286.033);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.552 0.016 285.938);
@@ -202,41 +212,48 @@
     font-family:
       var(--font-manrope), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
       sans-serif;
+    font-display: swap;
   }
 
   .font-inter {
     font-family:
       var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
       sans-serif;
+    font-display: swap;
   }
 
   .font-roboto {
     font-family:
       var(--font-roboto), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
       sans-serif;
+    font-display: swap;
   }
 
   .font-open-sans {
     font-family:
       var(--font-open-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
       sans-serif;
+    font-display: swap;
   }
 
   .font-lato {
     font-family:
       var(--font-lato), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-display: swap;
   }
 
   .font-montserrat {
     font-family:
       var(--font-montserrat), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
       sans-serif;
+    font-display: swap;
   }
 
   .font-poppins {
     font-family:
       var(--font-poppins), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
       sans-serif;
+    font-display: swap;
   }
 
   /* ----------------------------------------------
@@ -255,6 +272,7 @@
     /* Removes grey tap highlight on mobile */
     -webkit-touch-callout: none;
     /* Disables long-press context menu on iOS */
+    font-family: var(--font-family);
   }
 
   /* ----------------------------------------------
@@ -262,8 +280,7 @@
      Sets global font family and scroll behavior
      ---------------------------------------------- */
   html {
-    font-family:
-      var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: var(--font-family);
     @apply scroll-smooth;
     scroll-behavior: smooth;
     /* Enables smooth scroll */
@@ -287,6 +304,14 @@
     text-rendering: optimizeLegibility;
     -webkit-overflow-scrolling: touch;
     /* Enables momentum scrolling on iOS */
+    font-family: var(--font-family);
+    transition: font-family 0.2s ease-in-out;
+  }
+
+  body[data-scroll-locked] {
+    overflow: visible !important;
+    margin-right: 0px !important;
+    /* Counteracts Radix's potential margin adjustment */
   }
 
   body {
@@ -339,6 +364,104 @@
 
   ::-webkit-scrollbar-thumb:hover {
     @apply bg-primary/20;
+  }
+}
+
+/* ==============================================
+   ANIMATIONS
+   ============================================== */
+
+/* Button Hover Animation */
+.button-hover {
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.button-hover:hover {
+  transform: scale(1.1);
+}
+
+/* Popover Fade-in Animation */
+.popover-content {
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile Card Hover Effect */
+@media (max-width: 768px) {
+  .card {
+    transition: all 0.3s ease-in-out;
+  }
+
+  .card.hover-effect {
+    box-shadow:
+      0 20px 25px -5px rgba(0, 0, 0, 0.1),
+      0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* Texture Animation */
+@keyframes texture {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-texture {
+  background: linear-gradient(45deg, #8a2be2, #ff69b4, #8a2be2);
+  background-size: 200% 200%;
+  animation: texture 10s ease infinite;
+}
+
+/* Moving Elements Animation */
+@keyframes move {
+  0% {
+    transform: translateY(0) translateX(0);
+  }
+
+  50% {
+    transform: translateY(-20px) translateX(20px);
+  }
+
+  100% {
+    transform: translateY(0) translateX(0);
+  }
+}
+
+.animate-move {
+  animation: move 8s ease-in-out infinite;
+}
+
+/* Hover effect for mobile screens (triggered by Intersection Observer) */
+@media (max-width: 768px) {
+  .card {
+    transition: all 0.3s ease-in-out;
+  }
+
+  .card.hover-effect {
+    box-shadow:
+      0 20px 25px -5px rgba(0, 0, 0, 0.1),
+      0 8px 10px -6px rgba(0, 0, 0, 0.1);
   }
 }
 

@@ -1,11 +1,28 @@
 import React from 'react';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
 import { ModeToggle } from '../themes/theme-toggle';
 import ThemeMenu from '../themes/theme-menu';
 
 const Navbar = () => {
   return (
-    <header className="container flex flex-row justify-between items-center p-4">
-      <p className="text-lg font-semibold">Navbar</p>
+    <header className="container flex flex-row justify-between items-center p-4 border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="flex items-center gap-8">
+        <Link href="/" className="text-lg font-semibold hover:text-primary transition-colors">
+          ColorSanity
+        </Link>
+        <nav className="hidden md:flex items-center gap-2">
+          <Button variant="ghost" asChild>
+            <Link href="/">Home</Link>
+          </Button>
+          <Button variant="ghost" asChild>
+            <Link href="/collections">Collections</Link>
+          </Button>
+          <Button variant="ghost" asChild>
+            <Link href="/tints">Tints</Link>
+          </Button>
+        </nav>
+      </div>
       <div className="flex flex-row gap-2">
         <ModeToggle />
         <ThemeMenu />

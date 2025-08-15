@@ -1,34 +1,38 @@
-# Nextjs-2025-starter-kit
+# 🎨 ColorSanity – The Ultimate Color Toolkit
 
-This Next.js Starter kit is a cutting-edge Next.js 15 template built for 2025+ developers who want speed, scalability, and modern developer experience out of the box.
-
-This starter kit combines the latest stable technologies—like React 19, Tailwind CSS v4, and Redux Toolkit—with popular developer tools like shadcn/ui, Biome, and Vitest. It is thoughtfully architected to help you build, scale, and ship high-performance web apps faster.
-
-Whether you're a solo indie hacker, a startup team, or an enterprise frontend engineer, this template offers a clean, type-safe, and test-ready foundation with best practices baked in.
+**ColorSanity** is a modern color palette and gradient generator for designers and developers. It offers accessible, customizable themes, instant CSS code export, and a beautiful, responsive UI built with the latest web technologies.
 
 ---
 
-## 🎯 Why Choose Next.js Starter?
+## 🚀 Key Features
 
-- ⚡️ **Blazing Fast Dev Experience:** Powered by Next.js 15 App Router and Turbopack for near-instant HMR and optimized builds.
-- 🧱 **Scalable Architecture:** Modular folder structure with clear separation of concerns—easy to extend and maintain.
-- 🎨 **Beautiful & Customizable UI:** Uses shadcn/ui + Tailwind v4 with custom theming support. Build stunning interfaces in minutes.
-- 🧪 **Production-Ready Testing:** Pre-configured with Vitest and React Testing Library for fast, isolated, and reliable tests.
-- 🛡️ **Code Quality Out of the Box:** Biome handles formatting, linting, and type safety—all in one fast, modern tool.
-- 🌗 **Dark Mode & Theme Toggle:** Built-in support for system theme detection and user switching.
-- 🔌 **Redux Toolkit Included:** Integrated global state management using RTK with a pre-configured store and example slice.
-- 🧠 **Helpful Hooks & Utils:** Custom React hooks and utility functions to boost productivity and reduce boilerplate.
+- 🎨 Generate, customize, and explore color palettes and gradients
+- 🌗 Light/Dark mode with instant theme switching
+- 🖌️ Accessible, WCAG-compliant color themes
+- 🧩 Ready-to-use UI components (shadcn/ui)
+- 🏷️ CSS code export for colors and gradients
+- 🗂️ Curated color collections and tints/shades explorer
+- ⚡ Blazing fast dev experience with Next.js 15 and Turbopack
+- ♿ Accessibility-first design and keyboard navigation
+- 📱 Fully responsive and mobile-friendly
+- 🧠 Custom hooks and utility functions for productivity
+- 🧪 Production-ready testing setup
 
 ---
 
-## 🏁 Ideal Use Cases
+## 🛠️ Built With
 
-- Frontend SaaS dashboards
-- Internal admin panels
-- Design system playgrounds
-- Prototyping new ideas with speed
-- Developer portfolio sites
-- Client projects with scalable state and theming
+- ⚡ **Next.js 15** – App Router, SSR, and Turbopack
+- ⚛️ **React 19** – Latest React features
+- 📘 **TypeScript** – Type-safe development
+- 🎨 **Tailwind CSS v4** – Utility-first styling
+- 🧩 **shadcn/ui** – Accessible, composable UI primitives
+- 🎭 **Radix UI** – Unstyled, accessible React components
+- 🌙 **next-themes** – Theme management (light/dark/system)
+- 🖼️ **Lucide React** – Icon pack
+- 🧰 **Redux Toolkit** – Global state management
+- 🧪 **Vitest** & **React Testing Library** – Testing stack
+- 🦄 **Biome** – Linting and formatting
 
 ---
 
@@ -45,6 +49,16 @@ Whether you're a solo indie hacker, a startup team, or an enterprise frontend en
 | Git Hooks        | Husky + Commitlint                    |
 | Dark Mode        | next-themes                           |
 | Custom Hooks     | useLocalStorage, useScreenSize, etc.  |
+
+---
+
+## 🏗️ Development Process
+
+1. 🎨 Designed accessible, customizable color themes and palettes
+2. 🧩 Built atomic UI components with shadcn/ui and Radix UI
+3. ⚡ Integrated Redux Toolkit for scalable state management
+4. 🌗 Implemented theme switching and system preference detection
+5. 🧪 Added comprehensive testing and code quality tooling
 
 ---
 

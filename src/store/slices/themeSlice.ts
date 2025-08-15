@@ -1,0 +1,62 @@
+// src/store/themeSlice.ts
+import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import { DEFAULT_THEME_SETTINGS, THEME_PRESETS } from '@/constants/theme';
+import type { PresetTheme } from '@/types/theme';
+import type { FontFamily } from '@/constants/fonts';
+
+type ColorScheme = 'light' | 'dark';
+
+interface ThemeState {
+  colorScheme: ColorScheme;
+  currentTheme: PresetTheme;
+  fontFamily: FontFamily;
+  borderRadius: number;
+  borderWidth: number;
+}
+
+const initialState: ThemeState = {
+  colorScheme: 'light',
+  currentTheme: 'zinc',
+  fontFamily: 'manrope',
+  borderRadius: DEFAULT_THEME_SETTINGS.radius,
+  borderWidth: DEFAULT_THEME_SETTINGS.borderWidth,
+};
+
+export const themeSlice = createSlice({
+  name: 'theme',
+  initialState,
+  reducers: {
+    setColorScheme: (state, action: PayloadAction<ColorScheme>) => {
+      state.colorScheme = action.payload;
+    },
+    setTheme: (state, action: PayloadAction<PresetTheme>) => {
+      state.currentTheme = action.payload;
+    },
+    setFontFamily: (state, action: PayloadAction<FontFamily>) => {
+      state.fontFamily = action.payload;
+    },
+    setBorderRadius: (state, action: PayloadAction<number>) => {
+      state.borderRadius = action.payload;
+    },
+    setBorderWidth: (state, action: PayloadAction<number>) => {
+      state.borderWidth = action.payload;
+    },
+    resetTheme: () => initialState,
+  },
+});
+
+export const {
+  setColorScheme,
+  setTheme,
+  setFontFamily,
+  setBorderRadius,
+  setBorderWidth,
+  resetTheme,
+} = themeSlice.actions;
+
+export const selectCurrentTheme = (state: { theme: ThemeState }) => {
+  const { colorScheme, currentTheme } = state.theme;
+  return THEME_PRESETS[currentTheme][colorScheme];
+};
+
+export default themeSlice.reducer;
