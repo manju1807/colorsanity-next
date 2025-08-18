@@ -1,6 +1,10 @@
-import { Github, Linkedin } from 'lucide-react';
-import Link from 'next/link';
-import { mainColumns } from '@/constants/footer';
+import { Github, Linkedin } from "lucide-react";
+import Link from "next/link";
+import { mainColumns } from "@/constants/footer";
+import Image from "next/image";
+
+import LOGOSVG from "../../../public/logoipsum-custom-logo.svg";
+import LOGOSVGDark from "../../../public/logoipsum-custom-logo (1).svg";
 
 export default function Footer() {
   return (
@@ -10,14 +14,27 @@ export default function Footer() {
           {/* Brand Section */}
           <div>
             <div className="flex items-center mb-6 space-x-2">
-              {/* <IconLogo /> */}
-              <span className="text-xl font-semibold text-foreground tracking-tight">
-                ColorSanity
-              </span>
+              {/* Light theme logo */}
+              <Image
+                src={LOGOSVG}
+                alt="logo"
+                priority
+                height={25}
+                className="block dark:hidden"
+              />
+              {/* Dark theme logo */}
+              <Image
+                src={LOGOSVGDark}
+                alt="logo-dark"
+                priority
+                height={25}
+                className="hidden dark:block"
+              />
             </div>
             <p className="mb-6 text-sm leading-relaxed">
-              Create, customize, and explore stunning color palettes, gradients, and CSS code
-              snippets. Perfect for designers, developers, and creatives.
+              Create, customize, and explore stunning color palettes, gradients,
+              and CSS code snippets. Perfect for designers, developers, and
+              creatives.
             </p>
             <Link
               href="/collections"
@@ -30,7 +47,9 @@ export default function Footer() {
           {/* Feature Links */}
           {mainColumns.map((col) => (
             <div key={col.title}>
-              <h3 className="text-lg font-semibold mb-4 text-foreground">{col.title}</h3>
+              <h3 className="text-lg font-semibold mb-4 text-foreground">
+                {col.title}
+              </h3>
               <ul>
                 {col.items.map((item) => (
                   <li key={item.name} className="mb-1">

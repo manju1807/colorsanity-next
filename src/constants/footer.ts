@@ -7,7 +7,7 @@ export const mainColumns: Column[] = [
   {
     title: 'Features',
     items: [
-      { name: 'Color Palette Generator', link: '/color-palettes' },
+      { name: 'Color Palette Generator', link: '/color-palletes' },
       { name: 'Gradient Generator', link: '/collections' },
       { name: 'Tints & Shades', link: '/tints' },
       { name: 'Real-Time Preview', link: '/preview' },
