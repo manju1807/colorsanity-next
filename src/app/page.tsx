@@ -5,8 +5,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useAppSelector } from '@/hooks/useStore';
 import GradientSquares from '@/icons/GradientSquare';
-import { testimonials } from '@/constants/testimonials';
-import TestimonialCard from '@/components/customs/TestimonialCard';
 
 export default function Home() {
   const cardsRef = useRef<NodeListOf<HTMLElement> | null>(null);
@@ -365,18 +363,6 @@ export default function Home() {
               Explore →
             </Link>
           </div>
-        </div>
-      </section>
-
-      {/* Testimonials Section */}
-      <section className="container py-8 md:py-16 px-4 md:px-8">
-        <h2 className="text-2xl md:text-4xl font-bold text-center mb-8 md:mb-12">
-          What Our Users Say
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {testimonials.map((testimonial, index) => (
-            <TestimonialCard key={index} {...testimonial} />
-          ))}
         </div>
       </section>
 
