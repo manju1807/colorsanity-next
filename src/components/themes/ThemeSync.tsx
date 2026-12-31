@@ -1,8 +1,8 @@
 // src/components/themes/ThemeSync.tsx
 'use client';
 
-import { useEffect } from 'react';
 import { useTheme } from 'next-themes';
+import { useEffect } from 'react';
 import { useAppDispatch } from '@/hooks/useStore';
 import { setColorScheme } from '@/store/slices/themeSlice';
 

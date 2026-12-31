@@ -1,8 +1,8 @@
 'use client';
 
-import { useAppSelector } from '@/hooks/useStore';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
+import { useAppSelector } from '@/hooks/useStore';
 
 export default function ThemeTest() {
   const themeState = useAppSelector((state) => state.theme);

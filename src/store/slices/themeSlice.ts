@@ -1,12 +1,13 @@
 // src/store/themeSlice.ts
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import type { FontFamily } from '@/constants/fonts';
 import { DEFAULT_THEME_SETTINGS, THEME_PRESETS } from '@/constants/theme';
 import type { PresetTheme } from '@/types/theme';
-import type { FontFamily } from '@/constants/fonts';
+import type { ThemePreferences } from '@/utils/themePreferences';
 
 type ColorScheme = 'light' | 'dark';
 
-interface ThemeState {
+export interface ThemeState {
   colorScheme: ColorScheme;
   currentTheme: PresetTheme;
   fontFamily: FontFamily;
@@ -16,8 +17,8 @@ interface ThemeState {
 
 const initialState: ThemeState = {
   colorScheme: 'light',
-  currentTheme: 'zinc',
-  fontFamily: 'manrope',
+  currentTheme: 'signature',
+  fontFamily: 'inter',
   borderRadius: DEFAULT_THEME_SETTINGS.radius,
   borderWidth: DEFAULT_THEME_SETTINGS.borderWidth,
 };
@@ -41,6 +42,10 @@ export const themeSlice = createSlice({
     setBorderWidth: (state, action: PayloadAction<number>) => {
       state.borderWidth = action.payload;
     },
+    loadPreferences: (state, action: PayloadAction<ThemePreferences>) => ({
+      ...state,
+      ...action.payload,
+    }),
     // Light or dark is owned by next-themes, so a reset must not change it.
     resetTheme: (state) => ({ ...initialState, colorScheme: state.colorScheme }),
   },
@@ -52,6 +57,7 @@ export const {
   setFontFamily,
   setBorderRadius,
   setBorderWidth,
+  loadPreferences,
   resetTheme,
 } = themeSlice.actions;
 

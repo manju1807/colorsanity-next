@@ -50,6 +50,7 @@ export interface ThemeSettings {
 }
 
 export type PresetTheme =
+  | 'signature'
   | 'zinc'
   | 'slate'
   | 'stone'

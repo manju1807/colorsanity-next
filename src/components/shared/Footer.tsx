@@ -1,92 +1,60 @@
-import { GithubIcon, LinkedinIcon } from '@/icons/BrandIcons';
 import Link from 'next/link';
+import { Button } from '@/components/ui/button';
 import { mainColumns } from '@/constants/footer';
-import Image from 'next/image';
+import { GithubIcon, LinkedinIcon } from '@/icons/BrandIcons';
+import Logo from './Logo';
 
-import LOGOSVG from '../../../public/logoipsum-custom-logo.svg';
-import LOGOSVGDark from '../../../public/logoipsum-custom-logo (1).svg';
+const socialLinks = [
+  { name: 'LinkedIn', link: 'https://www.linkedin.com/in/manju1807/', Icon: LinkedinIcon },
+  { name: 'GitHub', link: 'https://github.com/manju1807', Icon: GithubIcon },
+];
 
 export default function Footer() {
   return (
-    <footer className="bg-background text-muted-foreground py-16 relative z-10">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
-          {/* Brand Section */}
-          <div>
-            <div className="flex items-center mb-6 space-x-2">
-              {/* Light theme logo */}
-              <Image src={LOGOSVG} alt="logo" priority height={25} className="block dark:hidden" />
-              {/* Dark theme logo */}
-              <Image
-                src={LOGOSVGDark}
-                alt="logo-dark"
-                priority
-                height={25}
-                className="hidden dark:block"
-              />
-            </div>
-            <p className="mb-6 text-sm leading-relaxed">
-              Create, customize, and explore stunning color palettes, gradients, and CSS code
-              snippets. Perfect for designers, developers, and creatives.
+    <footer className="mt-auto border-t">
+      <div className="page-container">
+        <div className="grid gap-10 py-12 md:grid-cols-[1.6fr_1fr_1fr_1fr] md:py-14">
+          <div className="max-w-xs">
+            <Logo />
+            <p className="mt-4 text-label font-normal text-muted-foreground">
+              Create and explore color palettes, gradients and tints, and copy the CSS.
             </p>
-            <Link
-              href="/collections"
-              className="bg-primary text-sm text-primary-foreground px-4 py-2 rounded-lg hover:bg-primary/90 transition-colors duration-300"
-            >
-              Get Started Now
-            </Link>
+            <Button asChild variant="outline" size="sm" className="mt-5">
+              <Link href="/color-palettes">Build a palette</Link>
+            </Button>
           </div>
-
-          {/* Feature Links */}
-          {mainColumns.map((col) => (
-            <div key={col.title}>
-              <h3 className="text-lg font-semibold mb-4 text-foreground">{col.title}</h3>
-              <ul>
-                {col.items.map((item) => (
-                  <li key={item.name} className="mb-1">
-                    <Link
-                      href={item.link}
-                      className="hover:text-foreground text-sm transition-colors hover:underline"
-                      prefetch
-                    >
-                      {item.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-3">
+            {mainColumns.map((column) => (
+              <nav key={column.title} aria-label={column.title}>
+                <h2 className="text-label">{column.title}</h2>
+                <ul className="mt-3 space-y-1">
+                  {column.items.map((item) => (
+                    <li key={item.name}>
+                      <Link
+                        href={item.link}
+                        className="inline-block rounded-sm py-1 text-label font-normal text-muted-foreground transition-colors hover:text-foreground"
+                      >
+                        {item.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+          </div>
         </div>
-
-        {/* Bottom Section */}
-        <div className="mt-12 pt-4 border-t border-border">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            {/* Social Media Links */}
-            <div className="flex space-x-6 mb-4 md:mb-0">
-              <a
-                href="https://www.linkedin.com/in/manju1807/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                title="LinkedIn"
-              >
-                <LinkedinIcon className="h-5 w-5 text-muted-foreground hover:text-foreground transition-all duration-300 ease-in-out cursor-pointer" />
-              </a>
-              <a
-                href="https://github.com/manju1807"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                title="GitHub"
-              >
-                <GithubIcon className="h-5 w-5 text-muted-foreground hover:text-foreground transition-all duration-300 ease-in-out cursor-pointer" />
-              </a>
-            </div>
-
-            {/* Copyright */}
-            <div className="text-sm">
-              ©{new Date().getFullYear()} ColorSanity. Made with ❤️ by Manjunath R
-            </div>
+        <div className="flex items-center justify-between gap-4 border-t py-4">
+          <p className="text-caption text-muted-foreground">
+            © {new Date().getFullYear()} ColorSanity. Made by Manjunath R.
+          </p>
+          <div className="-mr-2 flex">
+            {socialLinks.map(({ name, link, Icon }) => (
+              <Button key={name} asChild variant="ghost" size="icon">
+                <a href={link} target="_blank" rel="noopener noreferrer" aria-label={name}>
+                  <Icon />
+                </a>
+              </Button>
+            ))}
           </div>
         </div>
       </div>

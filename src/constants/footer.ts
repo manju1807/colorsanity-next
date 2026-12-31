@@ -5,27 +5,24 @@ interface Column {
 
 export const mainColumns: Column[] = [
   {
-    title: 'Features',
+    title: 'Tools',
     items: [
-      { name: 'Color Palette Generator', link: '/color-palettes' },
-      { name: 'Gradient Generator', link: '/collections' },
-      { name: 'Tints & Shades', link: '/tints' },
+      { name: 'Palette generator', link: '/color-palettes' },
+      { name: 'Tints and shades', link: '/tints' },
     ],
   },
   {
     title: 'Collections',
     items: [
-      { name: 'Solid Colors', link: '/collections' },
       { name: 'Gradients', link: '/collections' },
-      { name: 'Tints & Shades', link: '/tints' },
-      { name: 'Custom Palettes', link: '/color-palettes' },
+      { name: 'Solid colors', link: '/collections?tab=solid-colors' },
     ],
   },
   {
     title: 'Resources',
     items: [
       { name: 'Documentation', link: 'https://github.com/manju1807/colorsanity-next#readme' },
-      { name: 'Source Code', link: 'https://github.com/manju1807/colorsanity-next' },
+      { name: 'Source code', link: 'https://github.com/manju1807/colorsanity-next' },
     ],
   },
 ];

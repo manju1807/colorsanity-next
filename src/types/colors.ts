@@ -1,4 +1,3 @@
-// types/colors.ts
 export interface SolidColor {
   name: string;
   color: string;
@@ -11,8 +10,10 @@ export interface GradientColor {
 
 export type ColorData = SolidColor | GradientColor;
 
+export type GradientDirection = 'linear' | 'radial' | 'conic';
+
 export interface CardOptions {
-  opacity?: number | undefined;
-  direction?: 'linear' | 'radial' | 'conic';
-  angle?: number | undefined;
+  opacity: number;
+  direction: GradientDirection;
+  angle: number;
 }

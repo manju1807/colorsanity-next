@@ -1,60 +1,113 @@
 'use client';
 
-import { Copy } from 'lucide-react';
+import { ArrowLeft, Check, Copy, Download } from 'lucide-react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { toast } from 'sonner';
+import { useEffect, useState } from 'react';
+import SwatchControls from '@/components/customs/SwatchControls';
+import CodeBlock from '@/components/shared/CodeBlock';
+import StatusPage from '@/components/shared/StatusPage';
 import { Button } from '@/components/ui/button';
-import { parsePreviewParams } from '@/utils/previewParams';
+import { useCopy } from '@/hooks/useCopy';
+import { downloadSwatch } from '@/utils/downloadSwatch';
+import { buildPreviewHref } from '@/utils/previewLink';
+import { type PreviewSwatch, parsePreviewSwatch } from '@/utils/previewParams';
+import { buildBackground, buildCss, colorsOf, isGradient } from '@/utils/swatch';
 
-export default function PreviewContent() {
-  const preview = parsePreviewParams(useSearchParams());
+const URL_DELAY_MS = 250;
 
-  if (!preview) {
-    return (
-      <div className="flex min-h-[80vh] flex-col items-center justify-center px-4 text-center">
-        <h1 className="text-4xl font-bold tracking-tight">Nothing to preview</h1>
-        <p className="mt-4 max-w-md text-muted-foreground">
-          Pick a color or gradient from the collections and select its preview button.
-        </p>
-        <Button asChild size="lg" className="mt-8">
-          <Link href="/collections">Browse collections</Link>
-        </Button>
-      </div>
+function PreviewEditor({ data, options: initialOptions }: PreviewSwatch) {
+  const [options, setOptions] = useState(initialOptions);
+  const { copied, copy } = useCopy();
+
+  // Keeps the address shareable. The wait stops a slider drag from flooding the browser history.
+  useEffect(() => {
+    const timer = setTimeout(
+      () => window.history.replaceState(null, '', buildPreviewHref(data, options)),
+      URL_DELAY_MS,
     );
-  }
-
-  const cssCode = `background: ${preview.background};`;
-
-  const copyCss = async () => {
-    try {
-      await navigator.clipboard.writeText(cssCode);
-      toast.success('Successfully copied CSS code!');
-    } catch (error) {
-      console.error('Failed to copy CSS code', error);
-      toast.error('Failed to copy CSS code!');
-    }
-  };
+    return () => clearTimeout(timer);
+  }, [data, options]);
 
   return (
-    <div className="container mx-auto px-4 py-8 md:px-8">
-      <div className="mb-6 flex items-center justify-between gap-4">
-        <h1 className="text-2xl font-bold tracking-tight md:text-4xl">{preview.name}</h1>
-        <Button asChild variant="outline">
-          <Link href="/collections">Back to collections</Link>
+    <div className="page-container pt-6 pb-20 md:pt-8">
+      <Button asChild variant="ghost" size="sm" className="-ml-3">
+        <Link href={`/collections?tab=${isGradient(data) ? 'gradient-colors' : 'solid-colors'}`}>
+          <ArrowLeft />
+          Back to collections
+        </Link>
+      </Button>
+      <div className="mt-3 mb-6 flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-title">{data.name}</h1>
+        <Button variant="outline" onClick={() => downloadSwatch(data, options)}>
+          <Download />
+          Download PNG
         </Button>
       </div>
-      <div
-        data-testid="preview-swatch"
-        className="h-[60vh] w-full rounded-lg border border-border"
-        style={{ background: preview.background }}
-      />
-      <div className="mt-6 flex items-center justify-between gap-4 rounded-lg bg-muted p-4">
-        <code className="break-all text-sm">{cssCode}</code>
-        <Button variant="secondary" size="icon" onClick={copyCss} aria-label="Copy CSS">
-          <Copy className="h-4 w-4" />
-        </Button>
+      <div className="grid gap-6 lg:grid-cols-[1fr_20rem] lg:gap-8">
+        <div className="checkerboard h-72 overflow-hidden rounded-xl sm:h-96 lg:h-[36rem]">
+          <div
+            data-testid="preview-swatch"
+            className="swatch-edge size-full rounded-xl"
+            style={{ background: buildBackground(data, options) }}
+          />
+        </div>
+        <div className="space-y-8">
+          <section aria-labelledby="adjust-heading">
+            <h2 id="adjust-heading" className="mb-4 text-subheading">
+              Adjust
+            </h2>
+            <SwatchControls options={options} onChange={setOptions} isGradient={isGradient(data)} />
+          </section>
+          <section aria-labelledby="colors-heading">
+            <h2 id="colors-heading" className="mb-2 text-subheading">
+              {isGradient(data) ? 'Colors' : 'Color'}
+            </h2>
+            <ul className="divide-y border-y">
+              {colorsOf(data).map((color, i) => {
+                const hex = color.toLowerCase();
+                return (
+                  // biome-ignore lint/suspicious/noArrayIndexKey: a gradient may repeat a color, and its order never changes
+                  <li key={`${color}-${i}`} className="flex h-11 items-center gap-3">
+                    <span className="swatch-edge size-5 rounded-sm" style={{ background: color }} />
+                    <span className="font-mono text-label font-normal">{hex}</span>
+                    <Button
+                      variant="ghost"
+                      size="icon-sm"
+                      className="ml-auto"
+                      aria-label={`Copy ${hex}`}
+                      onClick={() => copy(hex, hex)}
+                    >
+                      {copied === hex ? <Check className="text-success" /> : <Copy />}
+                    </Button>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+          <CodeBlock code={buildCss(data, options)} label="CSS" />
+        </div>
       </div>
     </div>
   );
+}
+
+export default function PreviewContent() {
+  const swatch = parsePreviewSwatch(useSearchParams());
+
+  if (!swatch) {
+    return (
+      <StatusPage
+        title="Nothing to preview"
+        message="Pick a color or gradient from the collections to see it here."
+      >
+        <Button asChild>
+          <Link href="/collections">Browse collections</Link>
+        </Button>
+      </StatusPage>
+    );
+  }
+  // A different color starts the editor again; a changed option does not.
+  const key = `${swatch.data.name}-${colorsOf(swatch.data).join()}`;
+  return <PreviewEditor key={key} {...swatch} />;
 }

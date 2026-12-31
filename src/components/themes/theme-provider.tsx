@@ -1,9 +1,9 @@
 'use client';
 
-import * as React from 'react';
 import { ThemeProvider as NextThemesProvider } from 'next-themes';
-import ThemeSync from './ThemeSync';
+import * as React from 'react';
 import ReduxThemeProvider from './ReduxThemeProvider';
+import ThemeSync from './ThemeSync';
 
 export function ThemeProvider({
   children,

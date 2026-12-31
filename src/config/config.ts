@@ -2,47 +2,68 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 
-// Load all fonts
+// Inter is the interface font, so only it is preloaded. The rest load when picked in the theme panel.
+// scripts/subset-fonts.mjs makes the files in public/fonts/web.
+export const geistMono = localFont({
+  src: '../../public/fonts/Geist_Mono/GeistMono-Variable.woff2',
+  variable: '--font-geist-mono',
+  display: 'swap',
+  preload: false,
+});
+
 export const manrope = localFont({
-  src: '../../public/fonts/Manrope/Manrope-VariableFont_wght.ttf',
+  src: '../../public/fonts/web/manrope.woff2',
   variable: '--font-manrope',
   display: 'swap',
+  preload: false,
 });
 
 export const inter = localFont({
-  src: '../../public/fonts/Inter/Inter-VariableFont_opsz,wght.ttf',
+  src: '../../public/fonts/web/inter.woff2',
   variable: '--font-inter',
   display: 'swap',
 });
 
 export const roboto = localFont({
-  src: '../../public/fonts/Roboto/Roboto-VariableFont_wdth,wght.ttf',
+  src: '../../public/fonts/web/roboto.woff2',
   variable: '--font-roboto',
   display: 'swap',
+  preload: false,
 });
 
 export const openSans = localFont({
-  src: '../../public/fonts/Open_Sans/OpenSans-VariableFont_wdth,wght.ttf',
+  src: '../../public/fonts/web/open-sans.woff2',
   variable: '--font-open-sans',
   display: 'swap',
+  preload: false,
 });
 
 export const lato = localFont({
-  src: '../../public/fonts/Lato/Lato-Regular.ttf',
+  src: [
+    { path: '../../public/fonts/Lato/Lato-Regular.ttf', weight: '400' },
+    { path: '../../public/fonts/Lato/Lato-Bold.ttf', weight: '700' },
+  ],
   variable: '--font-lato',
   display: 'swap',
+  preload: false,
 });
 
 export const montserrat = localFont({
-  src: '../../public/fonts/Montserrat/Montserrat-VariableFont_wght.ttf',
+  src: '../../public/fonts/web/montserrat.woff2',
   variable: '--font-montserrat',
   display: 'swap',
+  preload: false,
 });
 
 export const poppins = localFont({
-  src: '../../public/fonts/Poppins/Poppins-Regular.ttf',
+  src: [
+    { path: '../../public/fonts/web/poppins-400.woff2', weight: '400' },
+    { path: '../../public/fonts/web/poppins-500.woff2', weight: '500' },
+    { path: '../../public/fonts/web/poppins-600.woff2', weight: '600' },
+  ],
   variable: '--font-poppins',
   display: 'swap',
+  preload: false,
 });
 
 // Centralized configuration for SEO, metadata, and manifest

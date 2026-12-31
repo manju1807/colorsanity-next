@@ -1,9 +1,16 @@
 'use client';
 
-import * as React from 'react';
 import * as SliderPrimitive from '@radix-ui/react-slider';
+import type * as React from 'react';
 
 import { cn } from '@/lib/utils';
+
+type SliderProps = React.ComponentProps<typeof SliderPrimitive.Root> & {
+  /** A CSS gradient showing what each position gives. Replaces the filled range. */
+  trackBackground?: string;
+  /** The value as a screen reader should say it. */
+  valueText?: string;
+};
 
 function Slider({
   className,
@@ -11,12 +18,13 @@ function Slider({
   value,
   min = 0,
   max = 100,
+  trackBackground,
+  valueText,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledby,
   ...props
-}: React.ComponentProps<typeof SliderPrimitive.Root>) {
-  const _values = React.useMemo(
-    () => (Array.isArray(value) ? value : Array.isArray(defaultValue) ? defaultValue : [min, max]),
-    [value, defaultValue, min, max],
-  );
+}: SliderProps) {
+  const thumbs = value ?? defaultValue ?? [min];
 
   return (
     <SliderPrimitive.Root
@@ -26,7 +34,7 @@ function Slider({
       min={min}
       max={max}
       className={cn(
-        'relative flex w-full touch-none items-center select-none data-[disabled]:opacity-50 data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-44 data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col',
+        'relative flex h-6 w-full touch-none items-center select-none data-[disabled]:opacity-45',
         className,
       )}
       {...props}
@@ -34,21 +42,24 @@ function Slider({
       <SliderPrimitive.Track
         data-slot="slider-track"
         className={cn(
-          'bg-muted relative grow overflow-hidden rounded-full data-[orientation=horizontal]:h-1.5 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5',
+          'relative w-full grow overflow-hidden rounded-full',
+          trackBackground ? 'swatch-edge h-3' : 'h-1.5 bg-input',
         )}
+        style={trackBackground ? { background: trackBackground } : undefined}
       >
-        <SliderPrimitive.Range
-          data-slot="slider-range"
-          className={cn(
-            'bg-primary absolute data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full',
-          )}
-        />
+        {!trackBackground && (
+          <SliderPrimitive.Range data-slot="slider-range" className="absolute h-full bg-primary" />
+        )}
       </SliderPrimitive.Track>
-      {Array.from({ length: _values.length }, (_, index) => (
+      {thumbs.map((_, index) => (
         <SliderPrimitive.Thumb
           data-slot="slider-thumb"
+          // biome-ignore lint/suspicious/noArrayIndexKey: thumbs have no identity but their order
           key={index}
-          className="border-primary bg-background ring-ring/50 block size-4 shrink-0 rounded-full border shadow-sm transition-[color,box-shadow] hover:ring-4 focus-visible:ring-4 focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50"
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledby}
+          aria-valuetext={valueText}
+          className="block size-4.5 shrink-0 rounded-full border-[1.5px] border-foreground bg-card shadow-sm transition-shadow duration-150 hover:shadow-md disabled:pointer-events-none"
         />
       ))}
     </SliderPrimitive.Root>

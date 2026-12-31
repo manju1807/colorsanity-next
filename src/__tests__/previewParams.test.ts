@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { parsePreviewParams } from '../utils/previewParams';
+import { buildPreviewHref } from '../utils/previewLink';
+import { parsePreviewParams, parsePreviewSwatch } from '../utils/previewParams';
 
 const parse = (values: Record<string, string>) => parsePreviewParams(new URLSearchParams(values));
 
@@ -32,6 +33,27 @@ describe('parsePreviewParams', () => {
     expect(parse({ type: 'gradient', colors, angle: '999', opacity: '9' })?.background).toBe(
       'linear-gradient(360deg, rgba(0, 0, 0, 1), rgba(255, 255, 255, 1))',
     );
+  });
+
+  it('applies opacity to named and hsl colors', () => {
+    const colors = '["red","hsl(120, 100%, 50%)"]';
+    expect(parse({ type: 'gradient', colors, opacity: '0.5' })?.background).toBe(
+      'linear-gradient(90deg, rgba(255, 0, 0, 0.5), rgba(0, 255, 0, 0.5))',
+    );
+  });
+
+  it('rejects words that are not colors and hex values of the wrong length', () => {
+    expect(parse({ type: 'solid', color: 'notacolor' })).toBeNull();
+    expect(parse({ type: 'solid', color: '#abcd' })).toBeNull();
+  });
+
+  it('reads back the links the app builds', () => {
+    const swatch = {
+      data: { name: 'A & B', colors: ['#ABC4AA', '#675D50'] },
+      options: { opacity: 0.4, direction: 'conic' as const, angle: 12 },
+    };
+    const query = new URLSearchParams(buildPreviewHref(swatch.data, swatch.options).split('?')[1]);
+    expect(parsePreviewSwatch(query)).toEqual(swatch);
   });
 
   it('returns null for missing, malformed or unsafe values', () => {

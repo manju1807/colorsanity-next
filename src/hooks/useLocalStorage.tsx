@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 // A custom hook to use localStorage as React state
 export function useLocalStorage<T>(key: string, initialValue: T) {

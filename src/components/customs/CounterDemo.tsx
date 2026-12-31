@@ -1,12 +1,12 @@
 'use client';
 
 import { useState } from 'react';
-import type { RootState, AppDispatch } from '../../store/store';
-import { increment, decrement, incrementByAmount, reset } from '../../store/slices/counterSlice';
-import { useSelector, useDispatch } from 'react-redux';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { useDispatch, useSelector } from 'react-redux';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import { decrement, increment, incrementByAmount, reset } from '../../store/slices/counterSlice';
+import type { AppDispatch, RootState } from '../../store/store';
 
 export default function CounterDemo() {
   const count = useSelector((state: RootState) => state.counter.value);

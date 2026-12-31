@@ -1,105 +1,54 @@
-// src/components/themes/ReduxThemeProvider.tsx
 'use client';
 
-import { useEffect } from 'react';
-import { useAppDispatch, useAppSelector } from '@/hooks/useStore';
-import {
-  setTheme,
-  setFontFamily,
-  setBorderRadius,
-  setBorderWidth,
-} from '@/store/slices/themeSlice';
+import { useEffect, useState } from 'react';
 import { FONT_FAMILIES } from '@/constants/fonts';
 import { THEME_PRESETS } from '@/constants/theme';
+import { useAppDispatch, useAppSelector } from '@/hooks/useStore';
+import { loadPreferences, type ThemeState } from '@/store/slices/themeSlice';
+import {
+  readThemePreferences,
+  THEME_STORAGE_KEY,
+  writeThemePreferences,
+} from '@/utils/themePreferences';
 
-// Function to apply font to all text elements
-const applyFontToAllElements = (fontFamily: string) => {
-  const root = document.documentElement;
-  const body = document.body;
+const applyTheme = (theme: ThemeState) => {
+  const { style } = document.documentElement;
+  style.setProperty('--radius', `${theme.borderRadius}rem`);
+  style.setProperty('--border-width', `${theme.borderWidth}px`);
+  style.setProperty('--font-family', FONT_FAMILIES[theme.fontFamily]);
 
-  // Apply to root and body
-  root.style.setProperty('--font-family', fontFamily);
-  root.style.fontFamily = fontFamily;
-  body.style.fontFamily = fontFamily;
-
-  // Apply to all elements that might have text
-  const textElements = document.querySelectorAll(
-    'p, h1, h2, h3, h4, h5, h6, span, div, button, input, textarea, label',
-  );
-  textElements.forEach((element) => {
-    if (element instanceof HTMLElement) {
-      element.style.fontFamily = fontFamily;
-    }
-  });
-
-  // Force multiple reflows
-  root.offsetHeight;
-  body.offsetHeight;
-  document.documentElement.getBoundingClientRect();
+  const colors = THEME_PRESETS[theme.currentTheme][theme.colorScheme];
+  for (const [name, value] of Object.entries(colors)) {
+    if (name === 'radius') continue;
+    // The stylesheet already holds the default theme for light and dark.
+    if (theme.currentTheme === 'signature') style.removeProperty(`--${name}`);
+    else style.setProperty(`--${name}`, value);
+  }
 };
 
 export default function ReduxThemeProvider({ children }: { children: React.ReactNode }) {
   const dispatch = useAppDispatch();
-  const themeState = useAppSelector((state) => state.theme);
+  const theme = useAppSelector((state) => state.theme);
+  const [isLoaded, setIsLoaded] = useState(false);
 
-  // Initialize theme from localStorage on mount
   useEffect(() => {
-    const savedTheme = localStorage.getItem('themePreferences');
-    if (savedTheme) {
-      try {
-        const preferences = JSON.parse(savedTheme);
-        if (preferences.currentTheme) {
-          dispatch(setTheme(preferences.currentTheme));
-        }
-        if (preferences.fontFamily) {
-          dispatch(setFontFamily(preferences.fontFamily));
-        }
-        if (preferences.borderRadius !== undefined) {
-          dispatch(setBorderRadius(preferences.borderRadius));
-        }
-        if (preferences.borderWidth !== undefined) {
-          dispatch(setBorderWidth(preferences.borderWidth));
-        }
-      } catch (e) {
-        console.error('Failed to parse theme preferences', e);
-      }
+    try {
+      dispatch(loadPreferences(readThemePreferences(localStorage.getItem(THEME_STORAGE_KEY))));
+    } catch (error) {
+      console.error('Failed to read theme preferences', error);
     }
+    setIsLoaded(true);
   }, [dispatch]);
 
-  // Save theme preferences to localStorage
   useEffect(() => {
-    localStorage.setItem('themePreferences', JSON.stringify(themeState));
-  }, [themeState]);
-
-  // Apply theme to document
-  useEffect(() => {
-    const root = document.documentElement;
-
-    // Apply border radius and width
-    root.style.setProperty('--radius', `${themeState.borderRadius}rem`);
-    root.style.setProperty('--border-width', `${themeState.borderWidth}px`);
-
-    // Apply font family comprehensively
-    const fontFamily = FONT_FAMILIES[themeState.fontFamily];
-    applyFontToAllElements(fontFamily);
-
-    // Also apply font class for compatibility
-    root.classList.remove(...Object.keys(FONT_FAMILIES).map((font) => `font-${font}`));
-    root.classList.add(`font-${themeState.fontFamily}`);
-
-    // Apply theme colors
-    const currentTheme = THEME_PRESETS[themeState.currentTheme];
-    const colorScheme = themeState.colorScheme || 'light';
-    const colors = currentTheme[colorScheme];
-
-    // Apply all theme colors as CSS custom properties
-    Object.entries(colors).forEach(([key, value]) => {
-      if (key !== 'radius') {
-        // Skip radius as it's handled separately
-        root.style.setProperty(`--${key}`, value);
-      }
-    });
-  }, [themeState]);
+    if (!isLoaded) return;
+    applyTheme(theme);
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, writeThemePreferences(theme));
+    } catch (error) {
+      console.error('Failed to save theme preferences', error);
+    }
+  }, [theme, isLoaded]);
 
   return <>{children}</>;
 }
