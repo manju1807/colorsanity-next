@@ -12,9 +12,11 @@ export default function BackToTop() {
 
   useEffect(() => {
     if (!marker.current) return;
-    const observer = new IntersectionObserver(([entry]) =>
-      setIsVisible(!entry.isIntersecting && entry.boundingClientRect.top < 0),
-    );
+    const observer = new IntersectionObserver((entries) => {
+      // Fast scrolling can report several changes at once. The last one is the current state.
+      const latest = entries[entries.length - 1];
+      setIsVisible(!latest.isIntersecting && latest.boundingClientRect.top < 0);
+    });
     observer.observe(marker.current);
     return () => observer.disconnect();
   }, []);
