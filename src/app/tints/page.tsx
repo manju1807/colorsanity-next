@@ -26,21 +26,20 @@ export default function TintsPage() {
   const [dropdownAlign, setDropdownAlign] = useState<DropdownAlign>('start');
   const [dropdownSideOffset, setDropdownSideOffset] = useState(5);
 
-  // Function to update dropdown position based on screen size
-  const updateDropdownPosition = () => {
-    if (window.innerWidth < 768) {
-      setDropdownSide('left'); // Position dropdown to the left on small screens
-      setDropdownAlign('start');
-      setDropdownSideOffset(10); // Add some spacing
-    } else {
-      setDropdownSide('right'); // Default to right on larger screens
-      setDropdownAlign('start');
-      setDropdownSideOffset(5);
-    }
-  };
-
   // Update position on mount and window resize
   useEffect(() => {
+    // Function to update dropdown position based on screen size
+    const updateDropdownPosition = () => {
+      if (window.innerWidth < 768) {
+        setDropdownSide('left'); // Position dropdown to the left on small screens
+        setDropdownAlign('start');
+        setDropdownSideOffset(10); // Add some spacing
+      } else {
+        setDropdownSide('right'); // Default to right on larger screens
+        setDropdownAlign('start');
+        setDropdownSideOffset(5);
+      }
+    };
     updateDropdownPosition();
     window.addEventListener('resize', updateDropdownPosition);
 

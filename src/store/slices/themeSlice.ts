@@ -41,7 +41,8 @@ export const themeSlice = createSlice({
     setBorderWidth: (state, action: PayloadAction<number>) => {
       state.borderWidth = action.payload;
     },
-    resetTheme: () => initialState,
+    // Light or dark is owned by next-themes, so a reset must not change it.
+    resetTheme: (state) => ({ ...initialState, colorScheme: state.colorScheme }),
   },
 });
 

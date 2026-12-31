@@ -1,5 +1,7 @@
-const fs = require('fs');
-const path = require('path');
+// biome-ignore lint/style/noCommonJs: standalone Node script
+const fs = require('node:fs');
+// biome-ignore lint/style/noCommonJs: standalone Node script
+const path = require('node:path');
 
 // Function to convert RGB to OKLCH
 function rgbToOklch(r, g, b) {
@@ -42,7 +44,7 @@ function formatOklch(oklch) {
 }
 
 // Read the tints.json file
-const tintsPath = path.join(__dirname, 'src', 'constants', 'data', 'tints.json');
+const tintsPath = path.join(__dirname, '..', 'constants', 'data', 'tints.json');
 const tintsData = JSON.parse(fs.readFileSync(tintsPath, 'utf8'));
 
 // Process each color palette

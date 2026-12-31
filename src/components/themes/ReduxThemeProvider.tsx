@@ -74,7 +74,6 @@ export default function ReduxThemeProvider({ children }: { children: React.React
   // Apply theme to document
   useEffect(() => {
     const root = document.documentElement;
-    const body = document.body;
 
     // Apply border radius and width
     root.style.setProperty('--radius', `${themeState.borderRadius}rem`);

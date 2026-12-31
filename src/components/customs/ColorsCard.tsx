@@ -17,11 +17,7 @@ import {
 } from '@/components/ui/select';
 import { Slider } from '@/components/ui/slider';
 import type { CardOptions, ColorData, GradientColor, SolidColor } from '@/types/colors';
-import {
-  applyOpacityToColor,
-  anyColorToHex,
-  createSimpleCanvas,
-} from '@/utils/colorUtils';
+import { applyOpacityToColor, anyColorToHex, createSimpleCanvas } from '@/utils/colorUtils';
 
 interface ColorCardProps {
   colorData: ColorData;
@@ -111,8 +107,8 @@ export default function ColorCard({ colorData, className }: ColorCardProps) {
       tempDiv.style.position = 'absolute';
       tempDiv.style.left = '-9999px';
       tempDiv.style.top = '-9999px';
-      tempDiv.style.width = downloadableRef.current.offsetWidth + 'px';
-      tempDiv.style.height = downloadableRef.current.offsetHeight + 'px';
+      tempDiv.style.width = `${downloadableRef.current.offsetWidth}px`;
+      tempDiv.style.height = `${downloadableRef.current.offsetHeight}px`;
       tempDiv.style.zIndex = '-9999';
 
       // Apply the background style directly with safe color conversion
@@ -154,7 +150,7 @@ export default function ColorCard({ colorData, className }: ColorCardProps) {
       // Wait a bit for the div to be properly rendered
       await new Promise((resolve) => setTimeout(resolve, 100));
 
-      let canvas;
+      let canvas: HTMLCanvasElement | null;
       try {
         // Try html2canvas with the simple div
         canvas = await html2canvas(tempDiv, {
@@ -174,7 +170,7 @@ export default function ColorCard({ colorData, className }: ColorCardProps) {
       } catch (html2canvasError) {
         console.error('html2canvas failed, using fallback:', html2canvasError);
         // Use simple canvas fallback
-        canvas = createSimpleCanvas(colorData, isGradient);
+        canvas = createSimpleCanvas(colorData);
         if (!canvas) {
           throw new Error('Failed to create canvas');
         }
@@ -235,9 +231,9 @@ export default function ColorCard({ colorData, className }: ColorCardProps) {
     [colorData, options, isGradient, handleDownload],
   );
 
-  const copyCSS = useCallback(() => {
+  const copyCSS = useCallback(async () => {
     try {
-      navigator.clipboard.writeText(cssCode);
+      await navigator.clipboard.writeText(cssCode);
       toast.success('Successfully copied CSS code!');
     } catch (error) {
       console.error('Failed to copy CSS code', error);
@@ -322,7 +318,7 @@ export default function ColorCard({ colorData, className }: ColorCardProps) {
           </PopoverTrigger>
 
           <PopoverContent
-            className="w-80 max-w-[90vw] p-4 bg-white shadow-lg rounded-lg"
+            className="w-80 max-w-[90vw] p-4 shadow-lg rounded-lg"
             side={popoverSide}
             align={popoverAlign}
             sideOffset={popoverSideOffset}
@@ -376,11 +372,11 @@ export default function ColorCard({ colorData, className }: ColorCardProps) {
               <div className="space-y-2">
                 <Label className="text-sm font-medium">CSS Code</Label>
                 <div className="relative">
-                  <p className="p-6 bg-slate-100 rounded text-xs text-wrap font-mono">{cssCode}</p>
+                  <p className="p-6 bg-muted rounded text-xs text-wrap font-mono">{cssCode}</p>
                   <Button
                     variant="secondary"
                     size="sm"
-                    className="absolute top-2 right-2 bg-white/80 hover:bg-white"
+                    className="absolute top-2 right-2"
                     onClick={copyCSS}
                     title="Copy CSS"
                   >

@@ -4,7 +4,10 @@ import { useEffect, useRef, useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useAppSelector } from '@/hooks/useStore';
+import profilePhoto from '@/assets/manjunath-r.webp';
 import GradientSquares from '@/icons/GradientSquare';
+
+const TINT_OPACITIES = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9];
 
 export default function Home() {
   const cardsRef = useRef<NodeListOf<HTMLElement> | null>(null);
@@ -33,10 +36,14 @@ export default function Home() {
         { threshold: 0.8 },
       );
 
-      cards.forEach((card) => observer.observe(card));
+      cards.forEach((card) => {
+        observer.observe(card);
+      });
 
       return () => {
-        cards.forEach((card) => observer.unobserve(card));
+        cards.forEach((card) => {
+          observer.unobserve(card);
+        });
       };
     }
   }, []);
@@ -146,13 +153,13 @@ export default function Home() {
             <h3 className="text-base md:text-xl font-semibold mb-4">Tints & Shades</h3>
             <p className="text-sm text-muted-foreground">Explore color variations.</p>
             <div className="mt-4 flex flex-row gap-2">
-              {[...Array(10)].map((_, index) => (
+              {TINT_OPACITIES.map((opacity) => (
                 <div
-                  key={`tint-shade-${index}`}
+                  key={opacity}
                   className="h-16 w-full md:w-4"
                   style={{
                     borderRadius: 'var(--inner-radius)',
-                    backgroundColor: `rgba(71, 85, 105, ${index * 0.1})`,
+                    backgroundColor: `rgba(71, 85, 105, ${opacity})`,
                   }}
                 />
               ))}
@@ -221,6 +228,7 @@ export default function Home() {
             <div className="flex flex-col items-center text-center flex-grow">
               <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center mb-4">
                 <svg
+                  aria-hidden="true"
                   xmlns="http://www.w3.org/2000/svg"
                   className="h-6 w-6 text-primary-foreground"
                   fill="none"
@@ -270,6 +278,7 @@ export default function Home() {
             <div className="flex flex-col items-center text-center flex-grow">
               <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mb-4">
                 <svg
+                  aria-hidden="true"
                   xmlns="http://www.w3.org/2000/svg"
                   className="h-6 w-6 text-white"
                   fill="none"
@@ -319,6 +328,7 @@ export default function Home() {
             <div className="flex flex-col items-center text-center flex-grow">
               <div className="w-12 h-12 bg-secondary rounded-full flex items-center justify-center mb-4">
                 <svg
+                  aria-hidden="true"
                   xmlns="http://www.w3.org/2000/svg"
                   className="h-6 w-6 text-secondary-foreground"
                   fill="none"
@@ -395,7 +405,7 @@ export default function Home() {
             <div className="h-48 w-48 md:h-60 md:w-60 rounded-xl shadow-xl border-border card cursor-pointer">
               <Image
                 className="grayscale hover:grayscale-0 transition-all duration-300 ease-in-out"
-                src="https://manjunath18.vercel.app/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FDP.630992a6.png&w=1080&q=100"
+                src={profilePhoto}
                 alt="Manjunath R's profile picture"
                 width={240}
                 height={240}

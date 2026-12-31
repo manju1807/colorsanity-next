@@ -14,7 +14,7 @@ import { resetTheme } from '@/store/slices/themeSlice';
 
 export default function ThemeMenu() {
   const dispatch = useAppDispatch();
-  const { theme: currentTheme, setTheme: setNextTheme } = useTheme();
+  const { resolvedTheme: currentTheme, setTheme: setNextTheme } = useTheme();
   const [isResetting, setIsResetting] = useState(false);
 
   const handleReset = () => {

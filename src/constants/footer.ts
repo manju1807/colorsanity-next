@@ -7,10 +7,9 @@ export const mainColumns: Column[] = [
   {
     title: 'Features',
     items: [
-      { name: 'Color Palette Generator', link: '/color-palletes' },
+      { name: 'Color Palette Generator', link: '/color-palettes' },
       { name: 'Gradient Generator', link: '/collections' },
       { name: 'Tints & Shades', link: '/tints' },
-      { name: 'Real-Time Preview', link: '/preview' },
     ],
   },
   {
@@ -25,11 +24,8 @@ export const mainColumns: Column[] = [
   {
     title: 'Resources',
     items: [
-      { name: 'Blog', link: '#' },
-      { name: 'Documentation', link: '#' },
-      { name: 'Changelog', link: '#' },
-      { name: 'Privacy Policy', link: '#' },
-      { name: 'Terms of Service', link: '#' },
+      { name: 'Documentation', link: 'https://github.com/manju1807/colorsanity-next#readme' },
+      { name: 'Source Code', link: 'https://github.com/manju1807/colorsanity-next' },
     ],
   },
 ];

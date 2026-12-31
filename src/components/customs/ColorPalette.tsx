@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { Copy, Check } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { toast } from 'sonner';
 
@@ -64,7 +63,7 @@ export default function ColorPalette({ colors, format }: ColorPaletteProps) {
       setTimeout(() => {
         setCopiedStates((prev) => ({ ...prev, [`${colorName}-${shade}`]: false }));
       }, 2000);
-    } catch (err) {
+    } catch {
       toast.error('Failed to copy color value', {
         description: textToCopy,
         duration: 3000,
@@ -87,38 +86,38 @@ export default function ColorPalette({ colors, format }: ColorPaletteProps) {
             {Object.entries(shades).map(([shade, colorInfo]) => (
               <Tooltip key={shade}>
                 <TooltipTrigger asChild>
-                  <div
-                    className="group relative flex flex-col rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow cursor-pointer h-full"
+                  <button
+                    type="button"
+                    aria-label={`Copy ${colorName}-${shade} ${format} value`}
+                    className="group relative text-left flex flex-col rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow cursor-pointer h-full"
                     onClick={() => handleCopy(colorName, shade, colorInfo)}
                   >
                     {/* Copy Button - always visible on mobile */}
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="absolute top-2 right-2 z-10 p-1 h-5 w-5 md:h-6 md:w-6 rounded-full bg-white/10 backdrop-blur-sm opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-200"
-                      aria-label={`Copy ${colorName}-${shade} ${format} value`}
+                    <span
+                      aria-hidden="true"
+                      className="absolute flex items-center justify-center top-2 right-2 z-10 p-1 h-5 w-5 md:h-6 md:w-6 rounded-full bg-white/10 backdrop-blur-sm opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-200"
                     >
                       {copiedStates[`${colorName}-${shade}`] ? (
                         <Check className="w-2.5 h-2.5 md:w-3 md:h-3 text-green-500" />
                       ) : (
                         <Copy className="w-2.5 h-2.5 md:w-3 md:h-3 text-gray-100" />
                       )}
-                    </Button>
+                    </span>
 
                     {/* Color Display */}
-                    <div
-                      className="h-12 sm:h-16 md:h-20 lg:h-24 w-full flex-grow"
+                    <span
+                      className="block h-12 sm:h-16 md:h-20 lg:h-24 w-full flex-grow"
                       style={{ backgroundColor: colorInfo.hex }}
-                    ></div>
+                    ></span>
 
                     {/* Color Info - adjusted for mobile */}
-                    <div className="px-2 py-1 md:px-3 md:py-2 text-[10px] sm:text-xs bg-background">
-                      <p className="font-medium text-foreground truncate">{shade}</p>
-                      <p className="text-muted-foreground font-mono break-all line-clamp-2">
+                    <span className="block px-2 py-1 md:px-3 md:py-2 text-[10px] sm:text-xs bg-background">
+                      <span className="block font-medium text-foreground truncate">{shade}</span>
+                      <span className="block text-muted-foreground font-mono break-all line-clamp-2">
                         {getDisplayValue(colorInfo)}
-                      </p>
-                    </div>
-                  </div>
+                      </span>
+                    </span>
+                  </button>
                 </TooltipTrigger>
                 <TooltipContent side="top" align="center" className="max-w-[200px]">
                   <div className="text-center">

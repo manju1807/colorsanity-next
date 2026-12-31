@@ -21,6 +21,7 @@ import type { GradientColor, SolidColor } from '@/types/colors';
 import { shuffleArray } from '@/utils/randomizer';
 
 const PAGE_SIZE = 16;
+const SKELETON_KEYS = Array.from({ length: PAGE_SIZE }, (_, n) => `skeleton-${n}`);
 
 export default function ColorCollections() {
   const [currentPage, setCurrentPage] = useState(1);
@@ -224,6 +225,7 @@ export default function ColorCollections() {
     };
   }, [setupIntersectionObserver]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a new tab or search must reset the page
   useEffect(() => {
     setCurrentPage(1);
     window.scrollTo({ top: 0 });
@@ -285,8 +287,8 @@ export default function ColorCollections() {
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
-                    {Array.from({ length: PAGE_SIZE }).map((_, n) => (
-                      <CardSkeleton key={n} />
+                    {SKELETON_KEYS.map((key) => (
+                      <CardSkeleton key={key} />
                     ))}
                   </div>
                 )}
@@ -309,6 +311,8 @@ export default function ColorCollections() {
       </Tabs>
 
       <button
+        type="button"
+        aria-label="Back to top"
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         className={`fixed bottom-8 right-8 p-3 rounded-full bg-primary text-primary-foreground shadow-lg transition-opacity duration-300 ${
           showBackToTop ? 'opacity-100' : 'opacity-0 pointer-events-none'

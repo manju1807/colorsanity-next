@@ -1,5 +1,6 @@
 // utils/colorUtils.ts
 import Color from 'colorjs.io';
+import type { ColorData } from '@/types/colors';
 
 export const oklchToHex = (oklchStr: string): string => {
   try {
@@ -67,7 +68,8 @@ export const applyOpacityToColor = (color: string, opacity: number): string => {
   if (color.startsWith('rgb(')) {
     return color.replace('rgb(', 'rgba(').replace(')', `, ${opacity})`);
   } else if (color.startsWith('#')) {
-    const hex = color.replace('#', '');
+    const digits = color.slice(1);
+    const hex = digits.length === 3 ? digits.replace(/./g, '$&$&') : digits;
     const r = parseInt(hex.substring(0, 2), 16);
     const g = parseInt(hex.substring(2, 4), 16);
     const b = parseInt(hex.substring(4, 6), 16);
@@ -196,7 +198,7 @@ export const sanitizeOklchColors = (element: HTMLElement) => {
 };
 
 // Function to create a simple canvas fallback
-export const createSimpleCanvas = (colorData: any, isGradient: boolean) => {
+export const createSimpleCanvas = (colorData: ColorData) => {
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
@@ -205,7 +207,7 @@ export const createSimpleCanvas = (colorData: any, isGradient: boolean) => {
   canvas.height = 400;
 
   // Draw the background based on the color data
-  if (isGradient) {
+  if ('colors' in colorData) {
     const { colors } = colorData;
     const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
     colors.forEach((color: string, index: number) => {

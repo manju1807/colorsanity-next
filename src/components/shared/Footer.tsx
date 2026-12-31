@@ -1,10 +1,10 @@
-import { Github, Linkedin } from "lucide-react";
-import Link from "next/link";
-import { mainColumns } from "@/constants/footer";
-import Image from "next/image";
+import { GithubIcon, LinkedinIcon } from '@/icons/BrandIcons';
+import Link from 'next/link';
+import { mainColumns } from '@/constants/footer';
+import Image from 'next/image';
 
-import LOGOSVG from "../../../public/logoipsum-custom-logo.svg";
-import LOGOSVGDark from "../../../public/logoipsum-custom-logo (1).svg";
+import LOGOSVG from '../../../public/logoipsum-custom-logo.svg';
+import LOGOSVGDark from '../../../public/logoipsum-custom-logo (1).svg';
 
 export default function Footer() {
   return (
@@ -15,13 +15,7 @@ export default function Footer() {
           <div>
             <div className="flex items-center mb-6 space-x-2">
               {/* Light theme logo */}
-              <Image
-                src={LOGOSVG}
-                alt="logo"
-                priority
-                height={25}
-                className="block dark:hidden"
-              />
+              <Image src={LOGOSVG} alt="logo" priority height={25} className="block dark:hidden" />
               {/* Dark theme logo */}
               <Image
                 src={LOGOSVGDark}
@@ -32,9 +26,8 @@ export default function Footer() {
               />
             </div>
             <p className="mb-6 text-sm leading-relaxed">
-              Create, customize, and explore stunning color palettes, gradients,
-              and CSS code snippets. Perfect for designers, developers, and
-              creatives.
+              Create, customize, and explore stunning color palettes, gradients, and CSS code
+              snippets. Perfect for designers, developers, and creatives.
             </p>
             <Link
               href="/collections"
@@ -47,9 +40,7 @@ export default function Footer() {
           {/* Feature Links */}
           {mainColumns.map((col) => (
             <div key={col.title}>
-              <h3 className="text-lg font-semibold mb-4 text-foreground">
-                {col.title}
-              </h3>
+              <h3 className="text-lg font-semibold mb-4 text-foreground">{col.title}</h3>
               <ul>
                 {col.items.map((item) => (
                   <li key={item.name} className="mb-1">
@@ -79,7 +70,7 @@ export default function Footer() {
                 aria-label="LinkedIn"
                 title="LinkedIn"
               >
-                <Linkedin className="h-5 w-5 text-muted-foreground hover:text-foreground transition-all duration-300 ease-in-out cursor-pointer" />
+                <LinkedinIcon className="h-5 w-5 text-muted-foreground hover:text-foreground transition-all duration-300 ease-in-out cursor-pointer" />
               </a>
               <a
                 href="https://github.com/manju1807"
@@ -88,7 +79,7 @@ export default function Footer() {
                 aria-label="GitHub"
                 title="GitHub"
               >
-                <Github className="h-5 w-5 text-muted-foreground hover:text-foreground transition-all duration-300 ease-in-out cursor-pointer" />
+                <GithubIcon className="h-5 w-5 text-muted-foreground hover:text-foreground transition-all duration-300 ease-in-out cursor-pointer" />
               </a>
             </div>
 

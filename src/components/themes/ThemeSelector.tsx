@@ -40,7 +40,7 @@ export default function ThemeSelector() {
                   className="h-4 w-4 rounded-full"
                   style={{
                     backgroundColor:
-                      THEME_PRESETS[theme as keyof typeof THEME_PRESETS]['light'].primary,
+                      THEME_PRESETS[theme as keyof typeof THEME_PRESETS].light.primary,
                   }}
                 />
                 <span className="capitalize">{theme}</span>
@@ -58,7 +58,7 @@ export default function ThemeSelector() {
           <CardContent>
             <TooltipProvider>
               <div className="grid grid-cols-6 sm:grid-cols-8 gap-2 max-h-[200px] overflow-y-auto pr-1">
-                {Object.entries(THEME_PRESETS[themeState.currentTheme]['light']).map(
+                {Object.entries(THEME_PRESETS[themeState.currentTheme].light).map(
                   ([key, value]) => (
                     <Tooltip key={key}>
                       <TooltipTrigger asChild>

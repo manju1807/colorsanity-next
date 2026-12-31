@@ -69,6 +69,7 @@ const GradientSquares: React.FC<GradientSquaresProps> = ({
 
   return (
     <svg
+      aria-hidden="true"
       width={width}
       height={height}
       viewBox={`0 0 ${viewBoxWidth} ${viewBoxHeight}`}
@@ -94,7 +95,7 @@ const GradientSquares: React.FC<GradientSquaresProps> = ({
         <g mask="url(#mask0)">
           {blueGradient.map((color, index) => (
             <rect
-              key={`blue-${index}`}
+              key={`blue-${gradientRects[index].x}`}
               x={gradientRects[index].x}
               y={gradientRects[index].y}
               width="275"
@@ -120,7 +121,7 @@ const GradientSquares: React.FC<GradientSquaresProps> = ({
         <g mask="url(#mask1)">
           {greenGradient.map((color, index) => (
             <rect
-              key={`green-${index}`}
+              key={`green-${topRightRects[index].x}`}
               x={topRightRects[index].x}
               y={topRightRects[index].y}
               width="275"
@@ -146,7 +147,7 @@ const GradientSquares: React.FC<GradientSquaresProps> = ({
         <g mask="url(#mask2)">
           {redGradient.map((color, index) => (
             <rect
-              key={`red-${index}`}
+              key={`red-${bottomLeftRects[index].x}`}
               x={bottomLeftRects[index].x}
               y={bottomLeftRects[index].y}
               width="275"
@@ -172,7 +173,7 @@ const GradientSquares: React.FC<GradientSquaresProps> = ({
         <g mask="url(#mask3)">
           {purpleGradient.map((color, index) => (
             <rect
-              key={`purple-${index}`}
+              key={`purple-${bottomRightRects[index].x}`}
               x={bottomRightRects[index].x}
               y={bottomRightRects[index].y}
               width="275"

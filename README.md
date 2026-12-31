@@ -252,7 +252,7 @@ npm run dev
 | `npm run dev`      | Start dev server with Turbopack         |
 | `npm run build`    | Build app for production                |
 | `npm run start`    | Start production server                 |
-| `npm run lint`     | Run ESLint                              |
+| `npm run lint`     | Lint code with Biome                    |
 | `npm run format`   | Format code with Biome                  |
 | `npm run check`    | Check formatting and linting with Biome |
 | `npm run test`     | Run tests in watch mode                 |

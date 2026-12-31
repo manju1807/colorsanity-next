@@ -1,6 +1,6 @@
 // config.ts
-import { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import type { Metadata, Viewport } from 'next';
+import localFont from 'next/font/local';
 
 // Load all fonts
 export const manrope = localFont({
@@ -57,31 +57,26 @@ export const viewport: Viewport = {
 
 // Site configuration
 export const siteConfig = {
-  url: "https://colorsanity-next.netlify.app/",
-  name: "ColorSanity",
-  title: "ColorSanity: Effortless Theme & Design System Management",
+  url: 'https://colorsanity-next.netlify.app',
+  name: 'ColorSanity',
+  title: 'ColorSanity: Effortless Theme & Design System Management',
   description:
-    "ColorSanity helps designers and developers build and manage consistent design systems with ease. Create, customize, and share colors, fonts, and UI themes effortlessly.",
-  shortDescription:
-    "Build, customize, and manage colors, fonts, and design systems effortlessly.",
+    'ColorSanity helps designers and developers build and manage consistent design systems with ease. Create, customize, and share colors, fonts, and UI themes effortlessly.',
+  shortDescription: 'Build, customize, and manage colors, fonts, and design systems effortlessly.',
 
   keywords:
-    "color management, design system, theme builder, font management, UI customization, tailwind themes, design tools, web design, UI toolkit, style guide generator, typography manager, brand consistency, theme customization, scalable design system",
+    'color management, design system, theme builder, font management, UI customization, tailwind themes, design tools, web design, UI toolkit, style guide generator, typography manager, brand consistency, theme customization, scalable design system',
 
-  author: "Manjunath R",
-  category: "Design, Themes, UI, Tools",
+  author: 'Manjunath R',
+  category: 'Design, Themes, UI, Tools',
 
-  ogImage: "/opengraph-image.png",
+  ogImage: '/opengraph-image.png',
   icons: {
-    icon: "/favicon.ico",
-    apple: "/icons/apple-touch-icon.png",
-  },
-  languages: {
-    "en-US": "/en-US",
-    "es-ES": "/es-ES",
+    icon: '/favicon.ico',
+    apple: '/apple-touch-icon.png',
   },
 
-  twitterHandle: "@ColorSanityApp",
+  twitterHandle: '@ColorSanityApp',
 } as const;
 
 // Construct metadata object from siteConfig
@@ -113,7 +108,6 @@ export const metadata: Metadata = {
   },
   icons: siteConfig.icons,
   alternates: {
-    languages: siteConfig.languages,
     canonical: siteConfig.url,
   },
   authors: [{ name: siteConfig.author }],

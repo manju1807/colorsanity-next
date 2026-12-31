@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.1.2/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
   "root": true,
   "vcs": {
     "enabled": false,
@@ -70,7 +70,7 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "style": {
         "noCommonJs": "error",
         "useArrayLiterals": "error"
@@ -400,6 +400,11 @@
     { "includes": ["**/*.css"], "linter": { "rules": {} } },
     { "includes": ["**/*.css"] }
   ],
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  },
   "assist": {
     "enabled": true,
     "actions": {

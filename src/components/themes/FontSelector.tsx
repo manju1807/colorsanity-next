@@ -41,6 +41,7 @@ export default function FontSelector() {
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {Object.entries(FONT_FAMILIES).map(([key, font]) => (
             <button
+              type="button"
               key={key}
               disabled={isApplying}
               onClick={() => handleFontChange(key as keyof typeof FONT_FAMILIES)}
