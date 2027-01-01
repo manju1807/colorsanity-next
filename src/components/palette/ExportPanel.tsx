@@ -2,11 +2,11 @@
 
 import { Download } from 'lucide-react';
 import { useState } from 'react';
-import { toast } from 'sonner';
 import CodeBlock from '@/components/shared/CodeBlock';
 import { Button } from '@/components/ui/button';
 import { SegmentedControl, SegmentedControlItem } from '@/components/ui/segmented-control';
 import { downloadText } from '@/utils/downloadFile';
+import { notify } from '@/utils/notify';
 import { EXPORTS, type ExportFormat } from '@/utils/palette';
 
 const formats = Object.keys(EXPORTS) as ExportFormat[];
@@ -18,7 +18,7 @@ export default function ExportPanel({ colors }: { colors: string[] }) {
 
   const handleDownload = () => {
     downloadText(`${code}\n`, file);
-    toast.success(`Saved ${file}`);
+    notify('success', `Saved ${file}`);
   };
 
   return (
@@ -40,7 +40,7 @@ export default function ExportPanel({ colors }: { colors: string[] }) {
           ))}
         </SegmentedControl>
         <Button variant="outline" onClick={handleDownload}>
-          <Download />
+          <Download className="nudge-down" />
           Download
         </Button>
       </div>

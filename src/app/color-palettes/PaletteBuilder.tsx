@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useReducer, useRef, useState } from 'react';
-import { toast } from 'sonner';
 import ColorEditor from '@/components/palette/ColorEditor';
 import ContrastTable from '@/components/palette/ContrastTable';
 import ExportPanel from '@/components/palette/ExportPanel';
@@ -13,6 +12,7 @@ import PaletteToolbar from '@/components/palette/PaletteToolbar';
 import VisionFilters, { type Vision, visionFilter } from '@/components/palette/VisionFilters';
 import { Button } from '@/components/ui/button';
 import { useCopy } from '@/hooks/useCopy';
+import { notify } from '@/utils/notify';
 import { BASE_INDEX, buildPaletteHref, parsePaletteParams } from '@/utils/palette';
 import {
   type PaletteState,
@@ -39,6 +39,7 @@ export default function PaletteBuilder() {
     startHistory(parsePaletteParams(initial)),
   );
   const [selected, setSelected] = useState(BASE_INDEX);
+  const [isDragging, setIsDragging] = useState(false);
   const [vision, setVision] = useState<Vision>('none');
   const { copy } = useCopy();
   const palette = history.present;
@@ -86,7 +87,7 @@ export default function PaletteBuilder() {
 
   const handleShuffle = () => {
     if (palette.locks.every(Boolean)) {
-      toast.error('All five colors are locked', { description: 'Unlock one to shuffle.' });
+      notify('error', 'All five colors are locked', { description: 'Unlock one to shuffle.' });
       return;
     }
     change(shuffled(palette));
@@ -122,6 +123,7 @@ export default function PaletteBuilder() {
               <PaletteColumns
                 palette={palette}
                 selected={selected}
+                isDragging={isDragging}
                 onSelect={setSelected}
                 onToggleLock={(i) => change(withLockToggled(palette, i))}
                 onCopy={(hex) => copy(hex, hex)}
@@ -145,8 +147,14 @@ export default function PaletteBuilder() {
             key={selected}
             index={selected}
             color={palette.colors[selected]}
-            onDrag={(hex) => dispatch({ type: 'drag', next: withColor(palette, selected, hex) })}
-            onDrop={() => dispatch({ type: 'drop' })}
+            onDrag={(hex) => {
+              setIsDragging(true);
+              dispatch({ type: 'drag', next: withColor(palette, selected, hex) });
+            }}
+            onDrop={() => {
+              setIsDragging(false);
+              dispatch({ type: 'drop' });
+            }}
             onChange={(hex) => change(withColor(palette, selected, hex))}
             onUseAsBase={handleUseAsBase}
           />

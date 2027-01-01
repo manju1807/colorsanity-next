@@ -1,11 +1,12 @@
 'use client';
 
-import { ArrowLeft, Check, Copy, Download } from 'lucide-react';
+import { ArrowLeft, Download } from 'lucide-react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import SwatchControls from '@/components/customs/SwatchControls';
 import CodeBlock from '@/components/shared/CodeBlock';
+import CopyIcon from '@/components/shared/CopyIcon';
 import StatusPage from '@/components/shared/StatusPage';
 import { Button } from '@/components/ui/button';
 import { useCopy } from '@/hooks/useCopy';
@@ -33,14 +34,14 @@ function PreviewEditor({ data, options: initialOptions }: PreviewSwatch) {
     <div className="page-container pt-6 pb-20 md:pt-8">
       <Button asChild variant="ghost" size="sm" className="-ml-3">
         <Link href={`/collections?tab=${isGradient(data) ? 'gradient-colors' : 'solid-colors'}`}>
-          <ArrowLeft />
+          <ArrowLeft className="nudge-back" />
           Back to collections
         </Link>
       </Button>
       <div className="mt-3 mb-6 flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-title">{data.name}</h1>
         <Button variant="outline" onClick={() => downloadSwatch(data, options)}>
-          <Download />
+          <Download className="nudge-down" />
           Download PNG
         </Button>
       </div>
@@ -78,7 +79,7 @@ function PreviewEditor({ data, options: initialOptions }: PreviewSwatch) {
                       aria-label={`Copy ${hex}`}
                       onClick={() => copy(hex, hex)}
                     >
-                      {copied === hex ? <Check className="text-success" /> : <Copy />}
+                      <CopyIcon isCopied={copied === hex} />
                     </Button>
                   </li>
                 );

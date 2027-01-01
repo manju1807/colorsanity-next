@@ -5,10 +5,12 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import profilePhoto from '@/assets/manjunath-r.webp';
 import ColorPicker from '@/components/home/ColorPicker';
+import PatternPanels from '@/components/home/PatternPanels';
 import { Button } from '@/components/ui/button';
 import solidColors from '@/constants/data/solid-colors.json';
 import tints from '@/constants/data/tints.json';
 import gradientColors from '@/constants/data/ui-gradients.json';
+import { PATTERN_IDS } from '@/constants/patterns';
 import { inkOn } from '@/utils/palette';
 import { buildPreviewHref } from '@/utils/previewLink';
 import { buildBackground, DEFAULT_OPTIONS } from '@/utils/swatch';
@@ -49,7 +51,7 @@ function SectionIntro({ id, title, href, link, children }: SectionIntroProps) {
       <Button asChild variant="outline">
         <Link href={href}>
           {link}
-          <ArrowRight />
+          <ArrowRight className="nudge-forward" />
         </Link>
       </Button>
     </div>
@@ -78,7 +80,7 @@ export default function HomePage() {
         <ColorPicker />
       </section>
 
-      <section aria-labelledby="collections-title" className="border-t py-16 md:py-24">
+      <section aria-labelledby="collections-title" className="below-fold border-t py-16 md:py-24">
         <SectionIntro
           id="collections-title"
           title="Start from a collection"
@@ -96,12 +98,15 @@ export default function HomePage() {
             >
               <Link
                 href={buildPreviewHref(gradient, DEFAULT_OPTIONS)}
-                className="group block rounded-lg"
+                prefetch={false}
+                className="reveal-rise group block rounded-lg"
               >
-                <span
-                  className="swatch-edge block h-36 rounded-lg md:h-52"
-                  style={{ background: buildBackground(gradient, DEFAULT_OPTIONS) }}
-                />
+                <span className="block h-36 overflow-hidden rounded-lg md:h-52">
+                  <span
+                    className="swatch-zoom swatch-edge block size-full rounded-lg"
+                    style={{ background: buildBackground(gradient, DEFAULT_OPTIONS) }}
+                  />
+                </span>
                 <span className="mt-2.5 block text-label text-muted-foreground transition-colors group-hover:text-foreground">
                   {gradient.name}
                 </span>
@@ -111,7 +116,7 @@ export default function HomePage() {
         </ul>
       </section>
 
-      <section aria-labelledby="tints-title" className="border-t py-16 md:py-24">
+      <section aria-labelledby="tints-title" className="below-fold border-t py-16 md:py-24">
         <SectionIntro
           id="tints-title"
           title="Every step from light to dark"
@@ -123,7 +128,11 @@ export default function HomePage() {
         </SectionIntro>
         <div className="overflow-hidden rounded-xl">
           {FEATURED_FAMILIES.map((family) => (
-            <Link key={family} href={`/tints#${family}`} className="flex -outline-offset-2">
+            <Link
+              key={family}
+              href={`/tints#${family}`}
+              className="reveal-wipe flex -outline-offset-2"
+            >
               <span className="sr-only">{family} tints</span>
               {Object.entries(tints[family]).map(([shade, { hex }]) => (
                 <span
@@ -139,6 +148,19 @@ export default function HomePage() {
             </Link>
           ))}
         </div>
+      </section>
+
+      <section aria-labelledby="patterns-title" className="below-fold border-t py-16 md:py-24">
+        <SectionIntro
+          id="patterns-title"
+          title="A background for your hero"
+          href="/patterns"
+          link="All patterns"
+        >
+          {PATTERN_IDS.length} SVG patterns in the colors you choose. Fade them behind your
+          headline, then download the file or copy the CSS.
+        </SectionIntro>
+        <PatternPanels />
       </section>
 
       <section

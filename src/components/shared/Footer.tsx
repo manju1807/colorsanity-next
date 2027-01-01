@@ -17,7 +17,7 @@ export default function Footer() {
           <div className="max-w-xs">
             <Logo />
             <p className="mt-4 text-label font-normal text-muted-foreground">
-              Create and explore color palettes, gradients and tints, and copy the CSS.
+              Create and explore color palettes, gradients, tints and patterns, and copy the CSS.
             </p>
             <Button asChild variant="outline" size="sm" className="mt-5">
               <Link href="/color-palettes">Build a palette</Link>

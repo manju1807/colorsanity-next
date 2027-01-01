@@ -34,7 +34,7 @@ export default function ColorPalette({ colors, format }: ColorPaletteProps) {
                     type="button"
                     onClick={() => copy(value, `${family}-${shade}`, value)}
                     aria-label={`Copy ${family}-${shade}, ${value}`}
-                    className="group block w-full text-left"
+                    className="tint-step group block w-full text-left"
                   >
                     <span
                       className="swatch-edge flex h-20 items-end justify-between p-2.5 text-caption font-medium"
@@ -42,7 +42,7 @@ export default function ColorPalette({ colors, format }: ColorPaletteProps) {
                     >
                       {shade}
                       {copied === value ? (
-                        <Check className="size-3.5" />
+                        <Check className="size-3.5 animate-pop" />
                       ) : (
                         <span className="font-normal opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">
                           Copy

@@ -102,6 +102,43 @@
   --text-caption--line-height: 1.45;
 
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+
+  /* Entrances start from the "from" state only while they run, so nothing stays hidden. */
+  --animate-page: page-in 280ms var(--ease-out-quart);
+  --animate-enter: enter 380ms var(--ease-out-quart) backwards;
+  --animate-pour: pour 620ms var(--ease-out-quart) backwards;
+  --animate-pop: pop 260ms var(--ease-out-quart);
+  --animate-turn: turn 420ms var(--ease-out-quart);
+
+  @keyframes page-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes enter {
+    from {
+      opacity: 0;
+      translate: 0 10px;
+    }
+  }
+  @keyframes pour {
+    from {
+      scale: 1 0;
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      scale: 0.5;
+    }
+  }
+  @keyframes turn {
+    from {
+      opacity: 0;
+      rotate: -90deg;
+      scale: 0.6;
+    }
+  }
 }
 
 /* ==============================================
@@ -276,6 +313,8 @@
     ::before,
     ::after {
       animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
+      transition-delay: 0ms !important;
       transition-duration: 0.01ms !important;
     }
   }
@@ -305,4 +344,183 @@
 /* Shows transparency behind colors with opacity below 100%. */
 @utility checkerboard {
   background: repeating-conic-gradient(var(--muted) 0 25%, var(--card) 0 50%) 0 0 / 16px 16px;
+}
+
+/* ==============================================
+   MOTION
+   Small and quick. Reduced motion turns the movement off; see also BASE.
+   ============================================== */
+
+/* Icons that lean the way their button leads. */
+@utility nudge-forward {
+  transition: translate 200ms var(--ease-out-quart);
+  :is(a, button):hover > & {
+    translate: 3px 0;
+  }
+}
+@utility nudge-back {
+  transition: translate 200ms var(--ease-out-quart);
+  :is(a, button):hover > & {
+    translate: -3px 0;
+  }
+}
+@utility nudge-down {
+  transition: translate 200ms var(--ease-out-quart);
+  :is(a, button):hover > & {
+    translate: 0 2px;
+  }
+}
+
+/* Jumps half a turn when pressed, then unwinds, so every press gives a full answer. */
+@utility turn-on-press {
+  transition: rotate 500ms var(--ease-out-quart);
+  :is(a, button):active > & {
+    rotate: -180deg;
+    transition-duration: 0ms;
+  }
+}
+
+/* The swatch grows a little inside its frame. The frame itself stays still. */
+@utility swatch-zoom {
+  transition: scale 500ms var(--ease-out-quart);
+  :is(a, button):hover > &,
+  :is(a, button):hover > * > & {
+    scale: 1.04;
+  }
+}
+
+/* A step of the color chart. One rule is far lighter than classes on 242 buttons. */
+@utility picker-step {
+  &::after {
+    content: "";
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 999px;
+    background: currentColor;
+    opacity: 0;
+    scale: 0.4;
+    transition:
+      scale 200ms var(--ease-out-quart),
+      opacity 120ms;
+  }
+  &:hover::after {
+    opacity: 0.55;
+    scale: 0.6;
+  }
+  &[aria-pressed="true"]::after {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* The color swells toward the reader; its neighbors keep their place. */
+@utility tint-step {
+  position: relative;
+  & > :first-child {
+    transition:
+      scale 220ms var(--ease-out-quart),
+      border-radius 220ms var(--ease-out-quart);
+  }
+  @media (hover: hover) {
+    &:hover {
+      z-index: 1;
+    }
+    &:hover > :first-child {
+      scale: 1.05;
+      border-radius: var(--radius-sm);
+    }
+  }
+  &:active > :first-child {
+    scale: 0.97;
+  }
+}
+
+/* The first load is the slowest moment on a phone, so entrances run only on larger devices. */
+@media (hover: none) {
+  .animate-pour,
+  .animate-enter {
+    animation: none;
+  }
+}
+
+/* Drawn only when the reader comes near. The size keeps the scrollbar steady until then. */
+@utility below-fold {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 40rem;
+}
+
+/* Sections on the home page arrive with the scroll. Browsers without scroll timelines show them. */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  @supports (animation-timeline: view()) {
+    .reveal-rise {
+      animation: reveal-rise linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .reveal-wipe {
+      animation: reveal-wipe linear backwards;
+      animation-timeline: view();
+      animation-range: entry 20% entry 160%;
+    }
+  }
+}
+@keyframes reveal-rise {
+  from {
+    opacity: 0.2;
+    scale: 0.94;
+  }
+}
+@keyframes reveal-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* One pill slides between the choices of a tab list or segmented control. Browsers without
+   anchor positioning keep the background that each item draws for itself. */
+@supports (anchor-scope: --pill) {
+  [data-slot="segmented-control"],
+  [data-slot="tabs-list"] {
+    position: relative;
+    isolation: isolate;
+    anchor-scope: --pill;
+
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      position-anchor: --pill;
+      inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+      border-radius: var(--radius-sm);
+      background: var(--card);
+      box-shadow:
+        0 1px 2px var(--shadow-color),
+        0 2px 6px -2px var(--shadow-color);
+      transition: inset 260ms var(--ease-out-quart);
+    }
+    .dark &::before {
+      background: color-mix(in oklab, var(--input) 70%, transparent);
+    }
+  }
+  [data-slot="segmented-control-item"][data-state="checked"],
+  [data-slot="tabs-trigger"][data-state="active"] {
+    anchor-name: --pill;
+    background: transparent;
+    box-shadow: none;
+  }
+}
+
+/* The theme button animates the new picture itself, so the parts must not fade on their own. */
+[data-theme-reveal] *,
+[data-theme-reveal] ::before,
+[data-theme-reveal] ::after {
+  transition: none !important;
+}
+[data-theme-reveal]::view-transition-old(root),
+[data-theme-reveal]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }

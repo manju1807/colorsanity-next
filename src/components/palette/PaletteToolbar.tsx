@@ -40,7 +40,7 @@ export default function PaletteToolbar({
   return (
     <div className="flex flex-wrap items-center gap-2 pb-4">
       <Button onClick={onShuffle}>
-        <Shuffle />
+        <Shuffle className="turn-on-press" />
         Shuffle
       </Button>
       <Select value={harmony} onValueChange={(value) => onHarmonyChange(value as Harmony)}>

@@ -9,6 +9,7 @@ export const mainColumns: Column[] = [
     items: [
       { name: 'Palette generator', link: '/color-palettes' },
       { name: 'Tints and shades', link: '/tints' },
+      { name: 'Hero patterns', link: '/patterns' },
     ],
   },
   {

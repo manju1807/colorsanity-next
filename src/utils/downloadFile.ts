@@ -8,8 +8,8 @@ export const downloadUrl = (url: string, fileName: string): void => {
   link.remove();
 };
 
-export const downloadText = (text: string, fileName: string): void => {
-  const url = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
+export const downloadText = (text: string, fileName: string, type = 'text/plain'): void => {
+  const url = URL.createObjectURL(new Blob([text], { type }));
   downloadUrl(url, fileName);
   URL.revokeObjectURL(url);
 };

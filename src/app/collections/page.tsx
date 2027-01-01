@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
+import CollectionSkeleton from '@/components/customs/CollectionSkeleton';
 import PageHeader from '@/components/shared/PageHeader';
 import CollectionsContent from './CollectionsContent';
 
@@ -16,7 +17,7 @@ export default function CollectionsPage() {
         title="Collections"
         description="Named gradients and solid colors. Open one to adjust it, or copy its CSS from the card."
       />
-      <Suspense fallback={<div className="min-h-screen" />}>
+      <Suspense fallback={<CollectionSkeleton />}>
         <CollectionsContent />
       </Suspense>
     </div>

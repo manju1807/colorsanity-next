@@ -1,18 +1,10 @@
 'use client';
 
-import { useEffect, useId, useRef, useState } from 'react';
+import { useId, useState } from 'react';
+import ColorField from '@/components/shared/ColorField';
 import SliderField from '@/components/shared/SliderField';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import {
-  BASE_INDEX,
-  hexToOklch,
-  type Oklch,
-  oklchToHexInGamut,
-  parseHex,
-  ROLES,
-} from '@/utils/palette';
+import { BASE_INDEX, hexToOklch, type Oklch, oklchToHexInGamut, ROLES } from '@/utils/palette';
 
 const MAX_CHROMA = 0.32;
 const MIN_TRACK_CHROMA = 0.06;
@@ -45,32 +37,14 @@ export default function ColorEditor({
 }: ColorEditorProps) {
   const id = useId();
   const role = ROLES[index];
-  const [typed, setTyped] = useState(color);
   // The exact slider position behind a color. The rounded hex would make the sliders jump.
   const [draft, setDraft] = useState<{ hex: string; value: Oklch } | null>(null);
   const [l, c, h] = draft?.hex === color ? draft.value : hexToOklch(color);
-  const isInvalid = parseHex(typed) === null;
-
-  const picker = useRef<HTMLInputElement>(null);
-
-  useEffect(() => setTyped(color), [color]);
-
-  // React's onChange fires for every movement. The native event marks one finished pick.
-  useEffect(() => {
-    const input = picker.current;
-    input?.addEventListener('change', onDrop);
-    return () => input?.removeEventListener('change', onDrop);
-  }, [onDrop]);
 
   const moveTo = (value: Oklch) => {
     const hex = oklchToHexInGamut(value);
     setDraft({ hex, value });
     onDrag(hex);
-  };
-  const finishTyping = () => {
-    const hex = parseHex(typed);
-    if (hex) onChange(hex);
-    setTyped(hex ?? color);
   };
 
   return (
@@ -85,40 +59,16 @@ export default function ColorEditor({
           </Button>
         )}
       </div>
-      <Label htmlFor={`${id}-hex`} className="mt-4 mb-1.5">
-        Hex
-      </Label>
-      <div className="flex gap-2">
-        <input
-          ref={picker}
-          type="color"
-          aria-label={`Pick ${role} color`}
+      <div className="mt-4">
+        <ColorField
+          label="Hex"
+          pickerLabel={`Pick ${role} color`}
           value={color}
-          onChange={(event) => onDrag(event.target.value)}
-          onBlur={onDrop}
-          className="size-9 shrink-0 cursor-pointer appearance-none overflow-hidden rounded-md border border-input bg-transparent p-0 [&::-moz-color-swatch]:border-0 [&::-webkit-color-swatch-wrapper]:p-0 [&::-webkit-color-swatch]:border-0"
-        />
-        <Input
-          id={`${id}-hex`}
-          value={typed}
-          spellCheck={false}
-          autoComplete="off"
-          aria-invalid={isInvalid}
-          aria-describedby={isInvalid ? `${id}-error` : undefined}
-          onChange={(event) => setTyped(event.target.value)}
-          onKeyDown={(event) => {
-            // A wrong value stays in the field, with its message, until it is fixed.
-            if (event.key === 'Enter' && !isInvalid) finishTyping();
-          }}
-          onBlur={finishTyping}
-          className="font-mono"
+          onDrag={onDrag}
+          onDrop={onDrop}
+          onChange={onChange}
         />
       </div>
-      {isInvalid && (
-        <p id={`${id}-error`} className="mt-1.5 text-caption text-destructive">
-          Enter 3 or 6 hex digits, for example #0f766e.
-        </p>
-      )}
       <div className="mt-6 space-y-5">
         <SliderField
           label="Lightness"

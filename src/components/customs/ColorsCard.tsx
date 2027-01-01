@@ -1,65 +1,65 @@
 'use client';
 
-import { Check, Copy, Download, SlidersHorizontal } from 'lucide-react';
+import { Download, SlidersHorizontal } from 'lucide-react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import { type ReactNode, useState } from 'react';
-import CodeBlock from '@/components/shared/CodeBlock';
+import { type CSSProperties, useState } from 'react';
+import CopyIcon from '@/components/shared/CopyIcon';
+import Hint from '@/components/shared/Hint';
 import { Button } from '@/components/ui/button';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useCopy } from '@/hooks/useCopy';
 import { cn } from '@/lib/utils';
 import type { CardOptions, ColorData } from '@/types/colors';
 import { downloadSwatch } from '@/utils/downloadSwatch';
+import { loadOnDemand, preload } from '@/utils/loadOnDemand';
 import { buildPreviewHref } from '@/utils/previewLink';
 import { buildBackground, buildCss, DEFAULT_OPTIONS, isGradient } from '@/utils/swatch';
-import SwatchControls from './SwatchControls';
+
+const adjustButton = (
+  <Button variant="ghost" size="icon-sm" aria-label="Loading the controls" aria-busy="true">
+    <SlidersHorizontal />
+  </Button>
+);
+const loadAdjust = () => import('./AdjustPopover');
+const preloadAdjust = preload(loadAdjust);
+const AdjustPopover = dynamic(loadOnDemand(loadAdjust), {
+  ssr: false,
+  loading: () => adjustButton,
+});
 
 interface ColorCardProps {
   colorData: ColorData;
   className?: string;
+  style?: CSSProperties;
 }
 
-interface CardActionProps {
-  label: string;
-  onClick: () => void;
-  children: ReactNode;
-}
-
-function CardAction({ label, onClick, children }: CardActionProps) {
-  return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <Button variant="ghost" size="icon-sm" aria-label={label} onClick={onClick}>
-          {children}
-        </Button>
-      </TooltipTrigger>
-      <TooltipContent>{label}</TooltipContent>
-    </Tooltip>
-  );
-}
-
-export default function ColorCard({ colorData, className }: ColorCardProps) {
+export default function ColorCard({ colorData, className, style }: ColorCardProps) {
   const [options, setOptions] = useState<CardOptions>(DEFAULT_OPTIONS);
+  const [isAdjusting, setIsAdjusting] = useState(false);
   const { copied, copy } = useCopy();
   const css = buildCss(colorData, options);
   const previewHref = buildPreviewHref(colorData, options);
   const gradient = isGradient(colorData);
 
   return (
-    <article className={cn('overflow-hidden rounded-lg border bg-card shadow-xs', className)}>
+    <article
+      className={cn('overflow-hidden rounded-lg border bg-card shadow-xs', className)}
+      style={style}
+    >
+      {/* Every card has its own address, so loading them all ahead would cost a request each. */}
       <Link
         href={previewHref}
+        prefetch={false}
         aria-label={`Preview ${colorData.name}`}
-        className="group checkerboard relative block h-40 -outline-offset-2"
+        className="group checkerboard relative block h-40 overflow-hidden -outline-offset-2"
       >
         <span
-          className="swatch-edge absolute inset-0"
+          className="swatch-zoom swatch-edge absolute inset-0"
           style={{ background: buildBackground(colorData, options) }}
         />
         <span
           aria-hidden="true"
-          className="absolute right-2.5 bottom-2.5 rounded-sm bg-card px-2 py-1 text-caption font-medium text-card-foreground opacity-0 shadow-sm transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
+          className="absolute right-2.5 bottom-2.5 translate-y-1 rounded-sm bg-card px-2 py-1 text-caption font-medium text-card-foreground opacity-0 shadow-sm transition-[opacity,translate] duration-200 ease-out-quart group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
         >
           Preview
         </span>
@@ -76,33 +76,48 @@ export default function ColorCard({ colorData, className }: ColorCardProps) {
           </p>
         </div>
         <div className="flex shrink-0">
-          <CardAction label="Copy CSS" onClick={() => copy(css, `CSS for ${colorData.name}`)}>
-            {copied === css ? <Check className="text-success" /> : <Copy />}
-          </CardAction>
-          <CardAction label="Download PNG" onClick={() => downloadSwatch(colorData, options)}>
-            <Download />
-          </CardAction>
-          <Popover modal={false}>
-            <PopoverTrigger asChild>
-              <Button variant="ghost" size="icon-sm" aria-label={`Adjust ${colorData.name}`}>
-                <SlidersHorizontal />
-              </Button>
-            </PopoverTrigger>
-            <PopoverContent
-              aria-label={`Adjust ${colorData.name}`}
-              align="end"
-              sideOffset={8}
-              collisionPadding={12}
-              className="w-80 max-w-[calc(100vw-1.5rem)] space-y-4"
+          <Hint text="Copy CSS">
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label="Copy CSS"
+              onClick={() => copy(css, `CSS for ${colorData.name}`)}
             >
-              <h3 className="text-subheading">{colorData.name}</h3>
-              <SwatchControls options={options} onChange={setOptions} isGradient={gradient} />
-              <CodeBlock code={css} label="CSS" />
-              <Button asChild variant="outline" className="w-full">
-                <Link href={previewHref}>Open preview</Link>
-              </Button>
-            </PopoverContent>
-          </Popover>
+              <CopyIcon isCopied={copied === css} />
+            </Button>
+          </Hint>
+          <Hint text="Download PNG">
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label="Download PNG"
+              onClick={() => downloadSwatch(colorData, options)}
+            >
+              <Download className="nudge-down" />
+            </Button>
+          </Hint>
+          {isAdjusting ? (
+            <AdjustPopover
+              name={colorData.name}
+              css={css}
+              previewHref={previewHref}
+              isGradient={gradient}
+              options={options}
+              onChange={setOptions}
+            />
+          ) : (
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label={`Adjust ${colorData.name}`}
+              aria-haspopup="dialog"
+              onPointerEnter={preloadAdjust}
+              onFocus={preloadAdjust}
+              onClick={() => setIsAdjusting(true)}
+            >
+              <SlidersHorizontal />
+            </Button>
+          )}
         </div>
       </div>
     </article>

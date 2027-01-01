@@ -1,7 +1,7 @@
-import { toast } from 'sonner';
 import type { CardOptions, ColorData } from '@/types/colors';
 import { applyOpacityToColor } from './colorUtils';
 import { downloadUrl } from './downloadFile';
+import { notify } from './notify';
 import { colorsOf } from './swatch';
 
 const WIDTH = 1200;
@@ -40,9 +40,9 @@ export const downloadSwatch = (data: ColorData, options: CardOptions): void => {
     }
     context.fillRect(0, 0, WIDTH, HEIGHT);
     downloadUrl(canvas.toDataURL('image/png'), `${data.name}.png`);
-    toast.success(`Saved ${data.name}.png`);
+    notify('success', `Saved ${data.name}.png`);
   } catch (error) {
     console.error('Failed to save image', error);
-    toast.error('Could not save the image. Please try again.');
+    notify('error', 'Could not save the image. Please try again.');
   }
 };

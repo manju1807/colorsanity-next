@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { FONT_FAMILIES } from '@/constants/fonts';
-import { THEME_PRESETS } from '@/constants/theme';
+import { DEFAULT_THEME_SETTINGS, THEME_PRESETS } from '@/constants/theme';
 import { useAppDispatch, useAppSelector } from '@/hooks/useStore';
 import { loadPreferences, type ThemeState } from '@/store/slices/themeSlice';
 import {
@@ -13,16 +13,19 @@ import {
 
 const applyTheme = (theme: ThemeState) => {
   const { style } = document.documentElement;
-  style.setProperty('--radius', `${theme.borderRadius}rem`);
-  style.setProperty('--border-width', `${theme.borderWidth}px`);
-  style.setProperty('--font-family', FONT_FAMILIES[theme.fontFamily]);
+  // The stylesheet already holds the defaults. Writing them again would restyle the whole page.
+  const apply = (name: string, value: string, isDefault: boolean) =>
+    isDefault ? style.removeProperty(name) : style.setProperty(name, value);
+
+  const { radius, borderWidth } = DEFAULT_THEME_SETTINGS;
+  apply('--radius', `${theme.borderRadius}rem`, theme.borderRadius === radius);
+  apply('--border-width', `${theme.borderWidth}px`, theme.borderWidth === borderWidth);
+  apply('--font-family', FONT_FAMILIES[theme.fontFamily], theme.fontFamily === 'inter');
 
   const colors = THEME_PRESETS[theme.currentTheme][theme.colorScheme];
   for (const [name, value] of Object.entries(colors)) {
     if (name === 'radius') continue;
-    // The stylesheet already holds the default theme for light and dark.
-    if (theme.currentTheme === 'signature') style.removeProperty(`--${name}`);
-    else style.setProperty(`--${name}`, value);
+    apply(`--${name}`, value, theme.currentTheme === 'signature');
   }
 };
 

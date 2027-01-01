@@ -2,18 +2,17 @@
 
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
-import { type KeyboardEvent, useRef, useState } from 'react';
+import { type KeyboardEvent, type MouseEvent, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import tints from '@/constants/data/tints.json';
 import { useCopy } from '@/hooks/useCopy';
-import { cn } from '@/lib/utils';
 import { capitalize } from '@/utils/capitalize';
-import { buildPalette, buildPaletteHref, inkOn, ROLES } from '@/utils/palette';
+import { BASE_INDEX, buildPalette, buildPaletteHref, inkOn, ROLES } from '@/utils/palette';
 
 const HARMONY = 'Split';
 const families = Object.entries(tints).map(([family, shades]) => ({
   family,
-  shades: Object.entries(shades).map(([shade, { hex }]) => ({ shade, hex })),
+  shades: Object.entries(shades).map(([shade, { hex }]) => ({ shade, hex, ink: inkOn(hex) })),
 }));
 const ROWS = families[0].shades.length;
 
@@ -26,6 +25,8 @@ const MOVES: Record<string, Cell> = {
   ArrowUp: [0, -1],
   ArrowDown: [0, 1],
 };
+
+const SPREAD_MS = 45;
 
 const clamp = (value: number, length: number) => Math.min(Math.max(value, 0), length - 1);
 
@@ -46,16 +47,29 @@ export default function ColorPicker() {
     chart.current?.querySelector<HTMLElement>(`[data-cell="${next.join('-')}"]`)?.focus();
   };
 
+  // One listener for the whole chart. A listener on each of the 242 steps slows the first load.
+  const handleClick = (event: MouseEvent) => {
+    const cell = (event.target as HTMLElement).closest<HTMLElement>('[data-cell]')?.dataset.cell;
+    if (!cell) return;
+    const [x, y] = cell.split('-').map(Number);
+    setCell([x, y]);
+  };
+
   return (
     <div className="rounded-xl border bg-card p-3 shadow-md sm:p-4">
       <fieldset
         ref={chart}
         onKeyDown={handleKeyDown}
+        onClick={handleClick}
         className="flex h-60 overflow-hidden rounded-md sm:h-80"
       >
         <legend className="sr-only">Pick a base color. Use the arrow keys to move.</legend>
         {families.map(({ family, shades }, x) => (
-          <div key={family} className="flex min-w-0 flex-1 flex-col">
+          <div
+            key={family}
+            className="flex min-w-0 flex-1 origin-top animate-pour flex-col"
+            style={{ animationDelay: `${x * 16}ms` }}
+          >
             {shades.map((step, y) => {
               const isPicked = x === column && y === row;
               return (
@@ -66,13 +80,8 @@ export default function ColorPicker() {
                   tabIndex={isPicked ? 0 : -1}
                   aria-pressed={isPicked}
                   aria-label={`${family} ${step.shade}`}
-                  onClick={() => setCell([x, y])}
-                  className={cn(
-                    'grid min-h-0 flex-1 place-items-center focus-visible:-outline-offset-2 focus-visible:outline-current',
-                    'after:size-1.5 after:rounded-full after:bg-current after:opacity-0 hover:after:opacity-50',
-                    isPicked && 'after:size-2.5 after:opacity-100 hover:after:opacity-100',
-                  )}
-                  style={{ background: step.hex, color: inkOn(step.hex) }}
+                  className="picker-step grid min-h-0 flex-1 place-items-center focus-visible:-outline-offset-2 focus-visible:outline-current"
+                  style={{ background: step.hex, color: step.ink }}
                 />
               );
             })}
@@ -95,7 +104,12 @@ export default function ColorPicker() {
               aria-label={`Copy ${ROLES[i]}, ${color}`}
               onClick={() => copy(color, color)}
               className="swatch-edge flex h-20 w-full flex-col justify-between p-2 text-left transition-colors duration-300 focus-visible:-outline-offset-4 focus-visible:outline-current sm:p-3"
-              style={{ background: color, color: inkOn(color) }}
+              // The change spreads out from the base color.
+              style={{
+                background: color,
+                color: inkOn(color),
+                transitionDelay: `${Math.abs(i - BASE_INDEX) * SPREAD_MS}ms`,
+              }}
             >
               <span className="text-caption font-medium">{capitalize(ROLES[i])}</span>
               <span className="font-mono text-[0.6875rem] max-sm:hidden">{color}</span>
@@ -106,7 +120,7 @@ export default function ColorPicker() {
       <Button asChild variant="outline" className="mt-3 w-full">
         <Link href={buildPaletteHref({ colors, harmony: HARMONY })}>
           Edit this palette
-          <ArrowRight />
+          <ArrowRight className="nudge-forward" />
         </Link>
       </Button>
     </div>

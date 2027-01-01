@@ -43,10 +43,30 @@ function SheetContent({
   className,
   children,
   side = 'right',
+  trigger,
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Content> & {
   side?: 'top' | 'right' | 'bottom' | 'left';
+  /** The button that opens the sheet, when it is not a SheetTrigger. */
+  trigger?: React.RefObject<HTMLButtonElement | null>;
 }) {
+  const isLeftByClick = React.useRef(false);
+  const triggerProps = trigger && {
+    onOpenAutoFocus: () => {
+      isLeftByClick.current = false;
+    },
+    onInteractOutside: (event: { target: EventTarget | null; preventDefault: () => void }) => {
+      // The button closes the sheet itself. Closing here too would make its click open it again.
+      if (trigger.current?.contains(event.target as Node)) event.preventDefault();
+      else isLeftByClick.current = true;
+    },
+    onCloseAutoFocus: (event: Event) => {
+      event.preventDefault();
+      // After a click on the page, the reader's place is there and not on the button.
+      if (!isLeftByClick.current) trigger.current?.focus({ preventScroll: true });
+    },
+  };
+
   return (
     <SheetPortal>
       <SheetOverlay />
@@ -64,6 +84,7 @@ function SheetContent({
             'data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom inset-x-0 bottom-0 h-auto border-t',
           className,
         )}
+        {...triggerProps}
         {...props}
       >
         {children}

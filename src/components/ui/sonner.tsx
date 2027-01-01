@@ -1,10 +1,15 @@
 'use client';
 
 import { useTheme } from 'next-themes';
-import { Toaster as Sonner, ToasterProps } from 'sonner';
+import { useEffect } from 'react';
+import { Toaster as Sonner, type ToasterProps } from 'sonner';
+import { markToasterReady } from '@/utils/notify';
 
 const Toaster = ({ ...props }: ToasterProps) => {
   const { theme = 'system' } = useTheme();
+
+  // Runs after the toaster's own effects, so it already listens.
+  useEffect(markToasterReady, []);
 
   return (
     <Sonner

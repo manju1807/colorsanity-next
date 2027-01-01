@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { toast } from 'sonner';
+import { notify } from '@/utils/notify';
 
 const FEEDBACK_MS = 2000;
 
@@ -23,10 +23,10 @@ export function useCopy() {
       setCopied(text);
       if (timer.current) clearTimeout(timer.current);
       timer.current = setTimeout(() => setCopied(null), FEEDBACK_MS);
-      toast.success(`Copied ${name}`, { description, duration: FEEDBACK_MS });
+      notify('success', `Copied ${name}`, { description, duration: FEEDBACK_MS });
     } catch (error) {
       console.error('Failed to copy', error);
-      toast.error(`Could not copy ${name}`, {
+      notify('error', `Could not copy ${name}`, {
         description: 'The browser blocked the clipboard. Select the text and copy it by hand.',
       });
     }
