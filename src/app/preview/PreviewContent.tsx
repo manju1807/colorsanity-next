@@ -31,7 +31,7 @@ function PreviewEditor({ data, options: initialOptions }: PreviewSwatch) {
   }, [data, options]);
 
   return (
-    <div className="page-container pt-6 pb-20 md:pt-8">
+    <div className="reveal-items page-container pt-6 pb-20 md:pt-8">
       <Button asChild variant="ghost" size="sm" className="-ml-3">
         <Link href={`/collections?tab=${isGradient(data) ? 'gradient-colors' : 'solid-colors'}`}>
           <ArrowLeft className="nudge-back" />

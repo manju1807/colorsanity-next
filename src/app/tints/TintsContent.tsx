@@ -13,7 +13,7 @@ export default function TintsContent() {
   return (
     <div className="relative">
       <BackToTop />
-      <div className="flex flex-col gap-4 pb-9 lg:flex-row lg:items-center lg:justify-between">
+      <div className="reveal flex flex-col gap-4 pb-9 lg:flex-row lg:items-center lg:justify-between">
         <nav aria-label="Color families" className="-mx-1.5 flex flex-wrap gap-y-1">
           {Object.entries(tints).map(([family, shades]) => (
             <a

@@ -14,7 +14,7 @@ const strip = Object.values(tints).map((shades) => shades['400'].hex);
 export default function StatusPage({ title, message, detail, children }: StatusPageProps) {
   return (
     <div className="page-container flex flex-1 flex-col justify-center py-20 md:py-28">
-      <div className="max-w-xl">
+      <div className="reveal-intro max-w-xl">
         <div aria-hidden="true" className="mb-8 flex h-2 max-w-56 overflow-hidden rounded-full">
           {strip.map((hex) => (
             <span key={hex} className="flex-1" style={{ background: hex }} />

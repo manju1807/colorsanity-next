@@ -29,7 +29,7 @@ export default function PaletteColumns({
   onCopy,
 }: PaletteColumnsProps) {
   return (
-    <ul className="flex flex-col overflow-hidden rounded-xl sm:h-[22.5rem] sm:flex-row">
+    <ul className="reveal-items flex flex-col overflow-hidden rounded-xl sm:h-[22.5rem] sm:flex-row">
       {palette.colors.map((color, i) => {
         const role = capitalize(ROLES[i]);
         const isLocked = palette.locks[i];

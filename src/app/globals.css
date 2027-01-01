@@ -105,7 +105,7 @@
 
   /* Entrances start from the "from" state only while they run, so nothing stays hidden. */
   --animate-page: page-in 280ms var(--ease-out-quart);
-  --animate-enter: enter 380ms var(--ease-out-quart) backwards;
+  --animate-enter: enter 640ms var(--ease-out-quart) backwards;
   --animate-pour: pour 620ms var(--ease-out-quart) backwards;
   --animate-pop: pop 260ms var(--ease-out-quart);
   --animate-turn: turn 420ms var(--ease-out-quart);
@@ -118,7 +118,21 @@
   @keyframes enter {
     from {
       opacity: 0;
-      translate: 0 10px;
+      translate: 0 20px;
+    }
+  }
+  @keyframes intro {
+    from {
+      opacity: 0.25;
+      translate: 0 20px;
+    }
+  }
+  @keyframes wipe {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
     }
   }
   @keyframes pour {
@@ -435,10 +449,9 @@
   }
 }
 
-/* The first load is the slowest moment on a phone, so entrances run only on larger devices. */
+/* The chart is the heaviest entrance, so phones show it at once. */
 @media (hover: none) {
-  .animate-pour,
-  .animate-enter {
+  .animate-pour {
     animation: none;
   }
 }
@@ -449,33 +462,76 @@
   contain-intrinsic-size: auto 40rem;
 }
 
-/* Sections on the home page arrive with the scroll. Browsers without scroll timelines show them. */
-@media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  @supports (animation-timeline: view()) {
-    .reveal-rise {
-      animation: reveal-rise linear backwards;
-      animation-timeline: view();
-      animation-range: entry 0% entry 70%;
-    }
-    .reveal-wipe {
-      animation: reveal-wipe linear backwards;
-      animation-timeline: view();
-      animation-range: entry 20% entry 160%;
-    }
+/* Entrances. Each plays once: on load at the top of a page, or when the reader scrolls to it.
+   Reveal.tsx sets data-waiting on the elements further down. */
+@utility reveal {
+  animation: var(--animate-enter);
+}
+@utility reveal-stagger {
+  --reveal-gap: 70ms;
+  & > :nth-child(2) {
+    animation-delay: calc(var(--reveal-gap) * 1);
+  }
+  & > :nth-child(3) {
+    animation-delay: calc(var(--reveal-gap) * 2);
+  }
+  & > :nth-child(4) {
+    animation-delay: calc(var(--reveal-gap) * 3);
+  }
+  & > :nth-child(5) {
+    animation-delay: calc(var(--reveal-gap) * 4);
+  }
+  & > :nth-child(6) {
+    animation-delay: calc(var(--reveal-gap) * 5);
+  }
+  & > :nth-child(7) {
+    animation-delay: calc(var(--reveal-gap) * 6);
+  }
+  & > :nth-child(8) {
+    animation-delay: calc(var(--reveal-gap) * 7);
+  }
+  & > :nth-child(9) {
+    animation-delay: calc(var(--reveal-gap) * 8);
+  }
+  & > :nth-child(10) {
+    animation-delay: calc(var(--reveal-gap) * 9);
+  }
+  & > :nth-child(11) {
+    animation-delay: calc(var(--reveal-gap) * 10);
+  }
+  & > :nth-child(n + 12) {
+    animation-delay: calc(var(--reveal-gap) * 11);
   }
 }
-@keyframes reveal-rise {
-  from {
-    opacity: 0.2;
-    scale: 0.94;
+@utility reveal-items {
+  @apply reveal-stagger;
+  & > * {
+    animation: enter 640ms var(--ease-out-quart) backwards;
   }
 }
-@keyframes reveal-wipe {
-  from {
-    clip-path: inset(0 100% 0 0);
+/* The opening words of a page. They are readable from the first frame, so a slow phone
+   does not wait for the fade. */
+@utility reveal-intro {
+  @apply reveal-stagger;
+  & > * {
+    animation: intro 640ms var(--ease-out-quart) backwards;
   }
-  to {
-    clip-path: inset(0);
+}
+@utility reveal-wipe {
+  @apply reveal-stagger;
+  --reveal-gap: 120ms;
+  & > * {
+    animation: wipe 900ms var(--ease-out-quart) backwards;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-waiting],
+  [data-waiting] > * {
+    animation: none !important;
+  }
+  /* Keyboard focus can arrive before the scroll does, and must never be invisible. */
+  [data-waiting]:not(:focus-within) {
+    opacity: 0;
   }
 }
 

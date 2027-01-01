@@ -6,6 +6,7 @@ import { useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import CollectionPagination from '@/components/customs/CollectionPagination';
 import CollectionSkeleton, { CARD_GRID } from '@/components/customs/CollectionSkeleton';
 import ColorCard from '@/components/customs/ColorsCard';
+import Reveal from '@/components/motion/Reveal';
 import BackToTop from '@/components/shared/BackToTop';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -18,7 +19,9 @@ import { shuffleArray } from '@/utils/randomizer';
 import { colorsOf } from '@/utils/swatch';
 
 const PAGE_SIZE = 16;
-const CARD_DELAY_MS = 22;
+// Cards arrive row by row. Four is the widest row.
+const COLUMNS = 4;
+const CARD_DELAY_MS = 60;
 
 const COLLECTIONS = {
   'gradient-colors': { name: 'Gradients', one: 'gradient', many: 'gradients' },
@@ -81,7 +84,7 @@ export default function CollectionsContent() {
       <BackToTop />
       <div
         ref={toolbar}
-        className="flex scroll-mt-20 flex-col gap-3 pb-6 md:flex-row md:items-center"
+        className="reveal flex scroll-mt-20 flex-col gap-3 pb-6 md:flex-row md:items-center"
       >
         <TabsList aria-label="Collection" className="w-full md:w-auto">
           {Object.entries(COLLECTIONS).map(([value, { name }]) => (
@@ -153,12 +156,11 @@ export default function CollectionsContent() {
           {visible.length > 0 && (
             <div className={CARD_GRID}>
               {visible.map((color, i) => (
-                <ColorCard
-                  key={`${color.name}-${colorsOf(color).join()}`}
-                  colorData={color}
-                  className="animate-enter"
-                  style={{ animationDelay: `${i * CARD_DELAY_MS}ms` }}
-                />
+                <Reveal key={`${color.name}-${colorsOf(color).join()}`}>
+                  <div style={{ animationDelay: `${(i % COLUMNS) * CARD_DELAY_MS}ms` }}>
+                    <ColorCard colorData={color} />
+                  </div>
+                </Reveal>
               ))}
             </div>
           )}

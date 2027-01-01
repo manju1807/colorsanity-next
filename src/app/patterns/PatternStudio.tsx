@@ -3,6 +3,7 @@
 import { Link2, Shuffle } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import { useCallback, useDeferredValue, useEffect, useRef, useState } from 'react';
+import Reveal from '@/components/motion/Reveal';
 import PatternControls from '@/components/patterns/PatternControls';
 import PatternExport from '@/components/patterns/PatternExport';
 import PatternGallery from '@/components/patterns/PatternGallery';
@@ -60,7 +61,7 @@ export default function PatternStudio() {
 
   return (
     <div className="space-y-14">
-      <div>
+      <div className="reveal-items">
         <div className="flex flex-wrap items-center gap-2 pb-4">
           <Button onClick={() => setOptions(shufflePattern)}>
             <Shuffle className="turn-on-press" />
@@ -96,7 +97,7 @@ export default function PatternStudio() {
               className="absolute inset-0 animate-page bg-cover bg-center"
               style={{ backgroundImage: toCssUrl(buildPatternSvg(options, CANVASES[canvas])) }}
             />
-            <div className="pointer-events-none relative max-w-md px-6 text-center">
+            <div className="reveal-items pointer-events-none relative max-w-md px-6 text-center">
               <p className="text-title">Your headline goes here</p>
               <p className="mt-3 text-lead">
                 Check that the text stays easy to read on the pattern.
@@ -112,7 +113,11 @@ export default function PatternStudio() {
         background={settled.background}
         onSelect={select}
       />
-      <PatternExport options={settled} canvas={canvas} onCanvasChange={setCanvas} />
+      <Reveal>
+        <div>
+          <PatternExport options={settled} canvas={canvas} onCanvasChange={setCanvas} />
+        </div>
+      </Reveal>
     </div>
   );
 }

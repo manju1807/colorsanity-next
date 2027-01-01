@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useReducer, useRef, useState } from 'react';
+import Reveal from '@/components/motion/Reveal';
 import ColorEditor from '@/components/palette/ColorEditor';
 import ContrastTable from '@/components/palette/ContrastTable';
 import ExportPanel from '@/components/palette/ExportPanel';
@@ -104,7 +105,7 @@ export default function PaletteBuilder() {
   return (
     <div className="space-y-14">
       <VisionFilters />
-      <div>
+      <div className="reveal-items">
         <PaletteToolbar
           harmony={palette.harmony}
           vision={vision}
@@ -161,10 +162,22 @@ export default function PaletteBuilder() {
         </div>
       </div>
       <div className="grid gap-x-10 gap-y-14 lg:grid-cols-2">
-        <PaletteSample colors={palette.colors} filter={visionFilter(vision)} />
-        <ExportPanel colors={palette.colors} />
+        <Reveal>
+          <div className="min-w-0">
+            <PaletteSample colors={palette.colors} filter={visionFilter(vision)} />
+          </div>
+        </Reveal>
+        <Reveal>
+          <div className="min-w-0">
+            <ExportPanel colors={palette.colors} />
+          </div>
+        </Reveal>
       </div>
-      <ContrastTable colors={palette.colors} />
+      <Reveal>
+        <div>
+          <ContrastTable colors={palette.colors} />
+        </div>
+      </Reveal>
     </div>
   );
 }

@@ -3,12 +3,11 @@
 import { Download, SlidersHorizontal } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import { type CSSProperties, useState } from 'react';
+import { useState } from 'react';
 import CopyIcon from '@/components/shared/CopyIcon';
 import Hint from '@/components/shared/Hint';
 import { Button } from '@/components/ui/button';
 import { useCopy } from '@/hooks/useCopy';
-import { cn } from '@/lib/utils';
 import type { CardOptions, ColorData } from '@/types/colors';
 import { downloadSwatch } from '@/utils/downloadSwatch';
 import { loadOnDemand, preload } from '@/utils/loadOnDemand';
@@ -29,11 +28,9 @@ const AdjustPopover = dynamic(loadOnDemand(loadAdjust), {
 
 interface ColorCardProps {
   colorData: ColorData;
-  className?: string;
-  style?: CSSProperties;
 }
 
-export default function ColorCard({ colorData, className, style }: ColorCardProps) {
+export default function ColorCard({ colorData }: ColorCardProps) {
   const [options, setOptions] = useState<CardOptions>(DEFAULT_OPTIONS);
   const [isAdjusting, setIsAdjusting] = useState(false);
   const { copied, copy } = useCopy();
@@ -42,10 +39,7 @@ export default function ColorCard({ colorData, className, style }: ColorCardProp
   const gradient = isGradient(colorData);
 
   return (
-    <article
-      className={cn('overflow-hidden rounded-lg border bg-card shadow-xs', className)}
-      style={style}
-    >
+    <article className="overflow-hidden rounded-lg border bg-card shadow-xs">
       {/* Every card has its own address, so loading them all ahead would cost a request each. */}
       <Link
         href={previewHref}
