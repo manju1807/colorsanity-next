@@ -9,15 +9,21 @@ import { BlurFade } from '@/components/magicui/blur-fade';
 import IntroWords from '@/components/motion/IntroWords';
 import Reveal from '@/components/motion/Reveal';
 import { Button } from '@/components/ui/button';
+import { siteConfig } from '@/config/config';
 import solidColors from '@/constants/data/solid-colors.json';
 import tints from '@/constants/data/tints.json';
 import gradientColors from '@/constants/data/ui-gradients.json';
 import { PATTERN_IDS } from '@/constants/patterns';
 import { inkOn } from '@/utils/palette';
 import { buildPreviewHref } from '@/utils/previewLink';
+import { pageMetadata, siteSchema } from '@/utils/seo';
 import { buildBackground, DEFAULT_OPTIONS } from '@/utils/swatch';
 
-export const metadata: Metadata = { alternates: { canonical: '/' } };
+export const metadata: Metadata = pageMetadata({
+  path: '/',
+  title: siteConfig.title,
+  description: siteConfig.description,
+});
 
 const FEATURED_GRADIENTS = [
   'Coral Reef',
@@ -65,6 +71,11 @@ function SectionIntro({ id, title, href, link, children }: SectionIntroProps) {
 export default function HomePage() {
   return (
     <div className="page-container">
+      {/* biome-ignore lint/security/noDangerouslySetInnerHtml: built from constants, no user input */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema) }}
+      />
       <section className="grid items-center gap-10 pt-12 pb-20 md:pt-16 md:pb-28 lg:grid-cols-[5fr_6fr] lg:gap-16">
         <div>
           <h1 className="intro-words text-display">

@@ -82,69 +82,20 @@ export const viewport: Viewport = {
 export const siteConfig = {
   url: 'https://colorsanity-next.netlify.app',
   name: 'ColorSanity',
-  title: 'ColorSanity: Effortless Theme & Design System Management',
+  title: 'CSS color palettes, gradients and tints | ColorSanity',
   description:
-    'ColorSanity helps designers and developers build and manage consistent design systems with ease. Create, customize, and share colors, fonts, and UI themes effortlessly.',
-  shortDescription: 'Build, customize, and manage colors, fonts, and design systems effortlessly.',
-
-  keywords:
-    'color management, design system, theme builder, font management, UI customization, tailwind themes, design tools, web design, UI toolkit, style guide generator, typography manager, brand consistency, theme customization, scalable design system',
-
+    'Free CSS color tools. Build a palette from one color, check its contrast, browse gradients and tints, make SVG hero patterns, and copy the code.',
   author: 'Manjunath R',
-  category: 'Design, Themes, UI, Tools',
-
-  ogImage: '/opengraph-image.png',
-  icons: {
-    icon: '/favicon.ico',
-    apple: '/apple-touch-icon.png',
-  },
-
-  twitterHandle: '@ColorSanityApp',
 } as const;
 
-// Construct metadata object from siteConfig
+// Each page adds its own title, description, address and social card with pageMetadata.
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: siteConfig.title,
   description: siteConfig.description,
-  keywords: siteConfig.keywords,
-  openGraph: {
-    type: 'website',
-    url: siteConfig.url,
-    title: siteConfig.title,
-    description: siteConfig.description,
-    siteName: siteConfig.name,
-    images: [
-      {
-        url: `${siteConfig.url}${siteConfig.ogImage}`,
-        width: 1200,
-        height: 630,
-        alt: `${siteConfig.name} - Your Global Effortless Theme & Design System Management Tool`,
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: siteConfig.title,
-    description: siteConfig.shortDescription,
-    images: [`${siteConfig.url}${siteConfig.ogImage}`],
-  },
-  icons: siteConfig.icons,
-  alternates: {
-    canonical: siteConfig.url,
-  },
-  authors: [{ name: siteConfig.author }],
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
   applicationName: siteConfig.name,
-  category: siteConfig.category,
+  authors: [{ name: siteConfig.author }],
+  icons: { icon: '/favicon.ico', apple: '/apple-touch-icon.png' },
+  // Says nothing about indexing, because the 404 page shares it and must stay out of search.
+  robots: { 'max-image-preview': 'large' },
 };

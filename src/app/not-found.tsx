@@ -1,6 +1,9 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import StatusPage from '@/components/shared/StatusPage';
 import { Button } from '@/components/ui/button';
+
+export const metadata: Metadata = { title: 'Page not found | ColorSanity' };
 
 export default function NotFound() {
   return (
