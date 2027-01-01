@@ -49,7 +49,7 @@ export default function ThemeSelector() {
                 className="swatch-edge size-5 shrink-0 rounded-sm"
                 style={{ background: value }}
               />
-              <span className="truncate font-mono text-[0.6875rem]" title={`--${name}`}>
+              <span className="truncate tabular-nums text-caption" title={`--${name}`}>
                 {name}
               </span>
             </li>

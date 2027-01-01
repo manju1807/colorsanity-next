@@ -85,7 +85,7 @@ export default function PaletteColumns({
               onClick={() => onCopy(color)}
               className={cn(
                 CONTROL,
-                'h-8 px-1.5 font-mono text-label font-normal sm:-ml-1.5 sm:self-start',
+                'h-8 px-1.5 tabular-nums text-label font-normal sm:-ml-1.5 sm:self-start',
               )}
             >
               {color}

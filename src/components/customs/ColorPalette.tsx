@@ -53,7 +53,7 @@ export default function ColorPalette({ colors, format }: ColorPaletteProps) {
                           </span>
                         )}
                       </span>
-                      <span className="mt-1.5 block pr-2 font-mono text-[0.6875rem] leading-snug text-muted-foreground transition-colors group-hover:text-foreground">
+                      <span className="mt-1.5 block pr-2 tabular-nums text-caption leading-snug text-muted-foreground transition-colors group-hover:text-foreground">
                         {value.replace(/^\w+\((.*)\)$/, '$1')}
                       </span>
                     </button>

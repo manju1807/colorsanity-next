@@ -71,7 +71,7 @@ function PreviewEditor({ data, options: initialOptions }: PreviewSwatch) {
                   // biome-ignore lint/suspicious/noArrayIndexKey: a gradient may repeat a color, and its order never changes
                   <li key={`${color}-${i}`} className="flex h-11 items-center gap-3">
                     <span className="swatch-edge size-5 rounded-sm" style={{ background: color }} />
-                    <span className="font-mono text-label font-normal">{hex}</span>
+                    <span className="tabular-nums text-label font-normal">{hex}</span>
                     <Button
                       variant="ghost"
                       size="icon-sm"

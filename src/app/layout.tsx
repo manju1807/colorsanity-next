@@ -14,6 +14,7 @@ import {
   viewport,
 } from '@/config/config';
 import StoreProvider from '@/providers/store-provider';
+import { FONT_START_SCRIPT } from '@/utils/fontStart';
 
 export { metadata, viewport };
 
@@ -35,6 +36,8 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body>
+        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: built from constants, no user input */}
+        <script dangerouslySetInnerHTML={{ __html: FONT_START_SCRIPT }} />
         <StoreProvider>
           <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
             <MainLayout>{children}</MainLayout>

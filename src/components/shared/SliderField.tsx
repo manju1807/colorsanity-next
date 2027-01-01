@@ -34,7 +34,7 @@ export default function SliderField({
         <span id={id} className="text-label">
           {label}
         </span>
-        <span className="font-mono text-caption tabular-nums">{display}</span>
+        <span className="text-caption tabular-nums">{display}</span>
       </div>
       <Slider
         aria-labelledby={id}

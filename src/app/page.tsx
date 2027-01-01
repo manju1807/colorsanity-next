@@ -5,6 +5,8 @@ import type { ReactNode } from 'react';
 import ColorPicker from '@/components/home/ColorPicker';
 import PatternPanels from '@/components/home/PatternPanels';
 import Story from '@/components/home/Story';
+import { BlurFade } from '@/components/magicui/blur-fade';
+import IntroWords from '@/components/motion/IntroWords';
 import Reveal from '@/components/motion/Reveal';
 import { Button } from '@/components/ui/button';
 import solidColors from '@/constants/data/solid-colors.json';
@@ -41,22 +43,22 @@ type SectionIntroProps = {
 
 function SectionIntro({ id, title, href, link, children }: SectionIntroProps) {
   return (
-    <Reveal effect="items">
-      <div className="flex flex-col items-start gap-4 pb-8 md:flex-row md:items-end md:justify-between">
-        <div className="max-w-xl">
-          <h2 id={id} className="text-title">
-            {title}
-          </h2>
-          <p className="mt-2.5 text-lead text-muted-foreground">{children}</p>
-        </div>
+    <div className="flex flex-col items-start gap-4 pb-8 md:flex-row md:items-end md:justify-between">
+      <BlurFade className="max-w-xl">
+        <h2 id={id} className="text-title">
+          {title}
+        </h2>
+        <p className="mt-2.5 text-lead text-muted-foreground">{children}</p>
+      </BlurFade>
+      <BlurFade delay={0.1}>
         <Button asChild variant="outline">
           <Link href={href}>
             {link}
             <ArrowRight className="nudge-forward" />
           </Link>
         </Button>
-      </div>
-    </Reveal>
+      </BlurFade>
+    </div>
   );
 }
 
@@ -64,13 +66,15 @@ export default function HomePage() {
   return (
     <div className="page-container">
       <section className="grid items-center gap-10 pt-12 pb-20 md:pt-16 md:pb-28 lg:grid-cols-[5fr_6fr] lg:gap-16">
-        <div className="reveal-intro">
-          <h1 className="text-display">Color palettes, gradients and tints for your CSS</h1>
-          <p className="mt-5 max-w-md text-lead text-muted-foreground">
+        <div>
+          <h1 className="intro-words text-display">
+            <IntroWords text="Color palettes, gradients and tints for your CSS" />
+          </h1>
+          <p className="intro-line mt-5 max-w-md text-lead text-muted-foreground">
             Pick a color from the chart. ColorSanity builds a palette around it, checks the
             contrast, and gives you the code.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="reveal-items mt-8 flex flex-wrap gap-3 [--reveal-gap:90ms]">
             <Button asChild size="lg">
               <Link href="/color-palettes">Build a palette</Link>
             </Button>

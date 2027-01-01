@@ -38,7 +38,7 @@ export default function BorderCustomizer() {
       <section>
         <h3 className="mb-3 text-label">Preview</h3>
         <div className="space-y-3 rounded-lg border bg-card p-5">
-          <Input aria-label="Sample field" defaultValue="#0f766e" className="font-mono" />
+          <Input aria-label="Sample field" defaultValue="#0f766e" className="tabular-nums" />
           <div className="flex gap-2">
             <Button size="sm">Primary</Button>
             <Button size="sm" variant="outline">

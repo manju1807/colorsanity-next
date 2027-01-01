@@ -1,20 +1,10 @@
-'use client';
+import { type ReactNode, ViewTransition } from 'react';
 
-import { type ReactNode, useEffect, useState } from 'react';
-
-let hasOpenedPage = false;
-
-/** Fades each page in after a link. The first page shows at once, so it is never held back. */
+/** Fades the old page out and the next one in. The styles are in globals.css. */
 export default function Template({ children }: { children: ReactNode }) {
-  const [isEntering] = useState(hasOpenedPage);
-
-  useEffect(() => {
-    hasOpenedPage = true;
-  }, []);
-
   return (
-    <div className={isEntering ? 'animate-page flex flex-1 flex-col' : 'flex flex-1 flex-col'}>
-      {children}
-    </div>
+    <ViewTransition default="none" enter="page" exit="page">
+      <div className="flex flex-1 flex-col">{children}</div>
+    </ViewTransition>
   );
 }

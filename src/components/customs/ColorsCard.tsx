@@ -65,7 +65,7 @@ export default function ColorCard({ colorData }: ColorCardProps) {
             {gradient ? (
               `${colorData.colors.length} colors`
             ) : (
-              <span className="font-mono">{colorData.color.toLowerCase()}</span>
+              <span className="tabular-nums">{colorData.color.toLowerCase()}</span>
             )}
           </p>
         </div>

@@ -1,8 +1,8 @@
 /**
  * Makes the small web fonts in public/fonts/web from the full TrueType files.
  *
- * Each font keeps its Latin characters, its variable axes and its OpenType features. The other
- * glyphs are emptied, so glyph numbers stay the same and no other table has to change. The result
+ * Each font keeps its Latin characters, its variable axes and the OpenType features in use. The
+ * other glyphs are emptied, so glyph numbers stay the same and no other table has to change. The result
  * is written as WOFF2 with Node's own Brotli.
  *
  * Run it again after replacing a source font: node scripts/subset-fonts.mjs
@@ -36,6 +36,11 @@ const RANGES = [
   [0x2212, 0x2215],
   [0xfffd, 0xfffd],
 ];
+// The features a browser turns on by itself, and the ones that globals.css and `tabular-nums` use.
+const USED_FEATURES = new Set([
+  ...['calt', 'ccmp', 'clig', 'liga', 'locl', 'rclt', 'rlig', 'rvrn'],
+  ...['cv11', 'ss03', 'tnum'],
+]);
 const isKept = (code) => RANGES.some(([from, to]) => code >= from && code <= to);
 
 const range = (count, at) => Array.from({ length: count }, (_, i) => at(i));
@@ -158,8 +163,21 @@ const readSubstitutions = (gsub) => {
     }
   };
 
+  // Lookups that only unused features ask for would keep glyphs that no page can show.
+  const features = u16(6);
+  const used = new Set();
+  const unused = new Set();
+  for (const i of range(u16(features), (n) => n)) {
+    const entry = features + 2 + i * 6;
+    const isUsed = USED_FEATURES.has(gsub.toString('latin1', entry, entry + 4));
+    list(features + u16(entry + 4) + 2).forEach((lookup) => {
+      (isUsed ? used : unused).add(lookup);
+    });
+  }
+
   const lookups = u16(8);
-  for (const lookup of list(lookups)) {
+  for (const [i, lookup] of list(lookups).entries()) {
+    if (unused.has(i) && !used.has(i)) continue;
     const at = lookups + lookup;
     list(at + 4).forEach((offset) => {
       readSubtable(u16(at), at + offset);

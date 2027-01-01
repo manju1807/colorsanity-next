@@ -6,7 +6,7 @@ import MobileNav from './MobileNav';
 
 const Navbar = () => {
   return (
-    <header className="sticky top-0 z-40 border-b bg-background">
+    <header className="site-header sticky top-0 z-40 border-b bg-background">
       <div className="page-container flex h-14 items-center justify-between gap-6">
         <div className="flex h-full items-center gap-7">
           <Logo />

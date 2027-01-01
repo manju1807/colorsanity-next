@@ -76,7 +76,7 @@ export default function ColorField({
             if (event.key === 'Enter' && !isInvalid) finishTyping();
           }}
           onBlur={finishTyping}
-          className="font-mono"
+          className="tabular-nums"
         />
       </div>
       {isInvalid && (

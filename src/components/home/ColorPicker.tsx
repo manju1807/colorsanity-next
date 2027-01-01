@@ -112,7 +112,7 @@ export default function ColorPicker() {
               }}
             >
               <span className="text-caption font-medium">{capitalize(ROLES[i])}</span>
-              <span className="font-mono text-[0.6875rem] max-sm:hidden">{color}</span>
+              <span className="tabular-nums text-caption max-sm:hidden">{color}</span>
             </button>
           </li>
         ))}

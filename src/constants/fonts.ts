@@ -1,7 +1,7 @@
 // src/constants/fonts.ts --> Font families with system fallbacks
 export const FONT_FAMILIES = {
   inter:
-    'var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+    'var(--font-inter), "Inter Fallback", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
   manrope:
     'var(--font-manrope), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
   roboto:

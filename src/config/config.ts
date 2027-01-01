@@ -22,6 +22,8 @@ export const inter = localFont({
   src: '../../public/fonts/web/inter.woff2',
   variable: '--font-inter',
   display: 'swap',
+  // globals.css holds a closer stand-in, with a size for each weight.
+  adjustFontFallback: false,
 });
 
 export const roboto = localFont({

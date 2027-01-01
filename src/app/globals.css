@@ -3,6 +3,27 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Stands in for Inter while it loads. The sizes match Inter's measured width at each weight, so
+   the text keeps its size and its line breaks when the real font arrives. */
+@font-face {
+  font-family: "Inter Fallback";
+  font-weight: 100 500;
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 106%;
+  ascent-override: 91.4%;
+  descent-override: 22.8%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Fallback";
+  font-weight: 600 900;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 94%;
+  ascent-override: 103.1%;
+  descent-override: 25.7%;
+  line-gap-override: 0%;
+}
+
 /* ==============================================
    DESIGN TOKENS
    Colors and shape come from the variables below, so the
@@ -73,30 +94,31 @@
 }
 
 @theme {
-  /* Type scale. One step per role; weight never goes above 600. */
-  --text-display: clamp(2.25rem, 1.55rem + 2.6vw, 3.5rem);
-  --text-display--line-height: 1.06;
-  --text-display--letter-spacing: -0.032em;
+  /* Type scale. One family, one step per role, three weights: 400 to read, 500 for labels,
+     600 for headings. */
+  --text-display: clamp(2.5rem, 1.75rem + 2.8vw, 3.75rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.03em;
   --text-display--font-weight: 600;
-  --text-title: clamp(1.75rem, 1.5rem + 0.9vw, 2.25rem);
+  --text-title: clamp(1.75rem, 1.45rem + 1.1vw, 2.25rem);
   --text-title--line-height: 1.15;
-  --text-title--letter-spacing: -0.026em;
+  --text-title--letter-spacing: -0.024em;
   --text-title--font-weight: 600;
   --text-heading: 1.5rem;
-  --text-heading--line-height: 1.25;
+  --text-heading--line-height: 1.3;
   --text-heading--letter-spacing: -0.02em;
   --text-heading--font-weight: 600;
-  --text-subheading: 1rem;
+  --text-subheading: 1.125rem;
   --text-subheading--line-height: 1.4;
-  --text-subheading--letter-spacing: -0.011em;
+  --text-subheading--letter-spacing: -0.014em;
   --text-subheading--font-weight: 600;
-  --text-lead: 1.0625rem;
+  --text-lead: 1.125rem;
   --text-lead--line-height: 1.6;
   --text-lead--letter-spacing: -0.011em;
-  --text-body: 0.9375rem;
+  --text-body: 1rem;
   --text-body--line-height: 1.6;
-  --text-label: 0.8125rem;
-  --text-label--line-height: 1.4;
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.45;
   --text-label--font-weight: 500;
   --text-caption: 0.75rem;
   --text-caption--line-height: 1.45;
@@ -105,13 +127,18 @@
 
   /* Entrances start from the "from" state only while they run, so nothing stays hidden. */
   --animate-page: page-in 280ms var(--ease-out-quart);
-  --animate-enter: enter 640ms var(--ease-out-quart) backwards;
-  --animate-pour: pour 620ms var(--ease-out-quart) backwards;
+  --animate-enter: enter 700ms var(--ease-out-quart) backwards;
+  --animate-pour: pour 700ms var(--ease-out-quart) backwards;
   --animate-pop: pop 260ms var(--ease-out-quart);
   --animate-turn: turn 420ms var(--ease-out-quart);
 
   @keyframes page-in {
     from {
+      opacity: 0;
+    }
+  }
+  @keyframes page-out {
+    to {
       opacity: 0;
     }
   }
@@ -124,7 +151,15 @@
   @keyframes intro {
     from {
       opacity: 0.25;
-      translate: 0 20px;
+      filter: blur(6px);
+      translate: 0 16px;
+    }
+  }
+  @keyframes intro-word {
+    from {
+      opacity: 0;
+      filter: blur(10px);
+      translate: 0 0.4em;
     }
   }
   @keyframes wipe {
@@ -164,7 +199,7 @@
 :root {
   --radius: 0.5rem;
   --border-width: 1px;
-  --font-family: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-family: var(--font-inter), "Inter Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --background: oklch(0.985 0.002 210);
   --foreground: oklch(0.22 0.018 220);
@@ -462,8 +497,8 @@
   contain-intrinsic-size: auto 40rem;
 }
 
-/* Entrances. Each plays once: on load at the top of a page, or when the reader scrolls to it.
-   Reveal.tsx sets data-waiting on the elements further down. */
+/* Entrances on load. They are plain CSS, so they need no script. Further down the page,
+   Reveal.tsx (anime.js) and components/magicui (Motion) take over. */
 @utility reveal {
   animation: var(--animate-enter);
 }
@@ -506,15 +541,7 @@
 @utility reveal-items {
   @apply reveal-stagger;
   & > * {
-    animation: enter 640ms var(--ease-out-quart) backwards;
-  }
-}
-/* The opening words of a page. They are readable from the first frame, so a slow phone
-   does not wait for the fade. */
-@utility reveal-intro {
-  @apply reveal-stagger;
-  & > * {
-    animation: intro 640ms var(--ease-out-quart) backwards;
+    animation: enter 700ms var(--ease-out-quart) backwards;
   }
 }
 @utility reveal-wipe {
@@ -524,14 +551,64 @@
     animation: wipe 900ms var(--ease-out-quart) backwards;
   }
 }
+/* The opening words of a page. The title comes into focus word by word. The line under it is
+   readable from the first frame, so a slow phone does not wait for it. */
+@utility intro-line {
+  animation: intro 700ms var(--ease-out-quart) 180ms backwards;
+}
+@utility intro-words {
+  & > span {
+    display: inline-block;
+    animation: intro-word 700ms var(--ease-out-quart) backwards;
+    animation-delay: calc(var(--word) * 45ms);
+  }
+}
+/* layout.tsx sets this until Inter is ready, so the text never changes font halfway. */
+[data-font="loading"] :is(.reveal, .reveal-items > *, .reveal-wipe > *, .intro-line, .intro-words > span) {
+  animation-play-state: paused;
+}
+
 @media screen and (prefers-reduced-motion: no-preference) {
-  [data-waiting],
-  [data-waiting] > * {
+  [data-arrival],
+  [data-arrival]:is(.reveal-items, .reveal-wipe) > * {
     animation: none !important;
   }
   /* Keyboard focus can arrive before the scroll does, and must never be invisible. */
-  [data-waiting]:not(:focus-within) {
+  [data-arrival="away"]:not(:focus-within) {
     opacity: 0;
+  }
+  .blur-fade:focus-within {
+    opacity: 1 !important;
+    filter: none !important;
+  }
+
+  /* Keeps the sticky header above the page that fades. The theme switch covers it on purpose. */
+  html:not([data-theme-reveal]) header.site-header {
+    view-transition-name: site-header;
+  }
+  ::view-transition-group(site-header) {
+    z-index: 1;
+  }
+
+  /* Leaving a page fades out, then the next one fades in. */
+  ::view-transition-old(.page) {
+    animation: page-out 160ms ease-in both;
+  }
+  ::view-transition-new(.page) {
+    animation: page-in 320ms var(--ease-out-quart) 120ms both;
+  }
+}
+@media print {
+  .blur-fade {
+    opacity: 1 !important;
+    filter: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 
