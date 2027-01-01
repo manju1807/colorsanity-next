@@ -1,3 +1,5 @@
+import { GithubIcon, LinkedinIcon } from '@/icons/BrandIcons';
+
 interface Column {
   title: string;
   items: { name: string; link: string }[];
@@ -26,4 +28,9 @@ export const mainColumns: Column[] = [
       { name: 'Source code', link: 'https://github.com/manju1807/colorsanity-next' },
     ],
   },
+];
+
+export const socialLinks = [
+  { name: 'LinkedIn', link: 'https://www.linkedin.com/in/manju1807/', Icon: LinkedinIcon },
+  { name: 'GitHub', link: 'https://github.com/manju1807', Icon: GithubIcon },
 ];

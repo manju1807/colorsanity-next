@@ -1,11 +1,10 @@
 import { ArrowRight } from 'lucide-react';
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import profilePhoto from '@/assets/manjunath-r.webp';
 import ColorPicker from '@/components/home/ColorPicker';
 import PatternPanels from '@/components/home/PatternPanels';
+import Story from '@/components/home/Story';
 import { Button } from '@/components/ui/button';
 import solidColors from '@/constants/data/solid-colors.json';
 import tints from '@/constants/data/tints.json';
@@ -163,38 +162,7 @@ export default function HomePage() {
         <PatternPanels />
       </section>
 
-      <section
-        aria-labelledby="story-title"
-        className="grid items-center gap-8 border-t py-16 md:grid-cols-[15rem_1fr] md:gap-14 md:py-24"
-      >
-        <Image
-          src={profilePhoto}
-          alt="Manjunath R"
-          width={240}
-          height={240}
-          className="size-40 rounded-xl object-cover md:size-60"
-        />
-        <div className="max-w-2xl">
-          <h2 id="story-title" className="text-title">
-            Why I made ColorSanity
-          </h2>
-          <div className="mt-4 space-y-4 text-lead text-muted-foreground">
-            <p>
-              For years, I struggled to craft visually appealing designs for projects, brands, and
-              interfaces. It often required advanced design skills or countless hours of trial and
-              error.
-            </p>
-            <p>
-              That's why I created ColorSanity. My goal is to empower everyone to create
-              professional-quality designs effortlessly, without needing prior design experience.
-            </p>
-          </div>
-          <p className="mt-5 text-body">
-            <span className="font-semibold">Manjunath R</span>
-            <span className="text-muted-foreground">, creator and developer</span>
-          </p>
-        </div>
-      </section>
+      <Story />
     </div>
   );
 }

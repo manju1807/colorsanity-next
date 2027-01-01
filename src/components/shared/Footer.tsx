@@ -1,13 +1,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { mainColumns } from '@/constants/footer';
-import { GithubIcon, LinkedinIcon } from '@/icons/BrandIcons';
+import { mainColumns, socialLinks } from '@/constants/footer';
 import Logo from './Logo';
-
-const socialLinks = [
-  { name: 'LinkedIn', link: 'https://www.linkedin.com/in/manju1807/', Icon: LinkedinIcon },
-  { name: 'GitHub', link: 'https://github.com/manju1807', Icon: GithubIcon },
-];
 
 export default function Footer() {
   return (
